@@ -37,7 +37,7 @@ class InformationVideo {
         const transcript = data?.words.map(word => word.text).join(" ");
         if (!data || transcript !== claim.text.trim()) {
             // Do not play unrelated footage or block claims without registered media.
-            this.statement.textContent = claim.claim;
+            this.statement.textContent = claim.text;
             if (data) console.warn("Video transcript does not match claim:", claim.id);
             return;
         }
@@ -65,7 +65,7 @@ class InformationVideo {
         });
         // Ensure the entire claim remains visible after playback.
         this.words = [];
-        this.statement.textContent = claim.claim;
+        this.statement.textContent = claim.text;
     }
 
     // Synchronize the transcript with the current video time.
@@ -104,112 +104,76 @@ class InformationVideo {
      */
     showEvidence(reveal) {
 
-        // Stop the original video and clear previous evidence.
         this.reset();
 
-        // Hide the original information video.
         this.video.style.display = "none";
 
-        // Get the evidence container.
         const panel = this.evidencePanel;
 
-        // Display the evidence container.
         panel.style.display = "flex";
         panel.style.flexDirection = "column";
+        panel.style.gap = "16px";
 
-        // Validate the backend response.
         if (!reveal) {
-            panel.textContent = "Verified information is unavailable.";
+            panel.textContent =
+                "Verified information is unavailable.";
             return;
         }
 
-        // Get the original source URL.
-        const sourceUrl = reveal.sourceUrl;
+        console.log("REVEAL DATA:", reveal);
 
-        // Get the title of the original source.
-        const sourceTitle = reveal.sourceTitle || "Verified source";
+        // Keep the original claim visible.
+        this.statement.textContent = reveal.claim ?? "";
 
-        // Create the source heading.
+        // Source title.
         const heading = document.createElement("h3");
 
         heading.className = "evidence-heading";
-        heading.textContent = sourceTitle;
+        heading.textContent =
+            reveal.sourceTitle || "Verified source";
 
-        // Add the heading to the evidence panel.
         panel.appendChild(heading);
 
-        // Create an embedded web page when a valid source URL exists.
-        if (sourceUrl) {
+        // Evidence.
+        const evidence = document.createElement("p");
 
-            // Validate the URL protocol.
-            const url = new URL(sourceUrl, document.baseURI);
+        evidence.className = "evidence-text";
+        evidence.textContent =
+            reveal.evidence || "Evidence is unavailable.";
 
-            if (url.protocol === "https:" || url.protocol === "http:") {
+        panel.appendChild(evidence);
 
-                // Create an iframe for the original web page.
-                const iframe = document.createElement("iframe");
+        // Explanation.
+        if (reveal.explanation) {
 
-                // Assign the source URL.
-                iframe.src = url.href;
+            const explanation = document.createElement("p");
 
-                // Assign CSS class and accessible title.
-                iframe.className = "evidence-iframe";
-                iframe.title = sourceTitle;
+            explanation.className = "evidence-explanation";
+            explanation.textContent = reveal.explanation;
 
-                // Add the web page to the information screen.
-                panel.appendChild(iframe);
+            panel.appendChild(explanation);
+        }
 
-                // Create a clickable link to the original source.
+        // Original source.
+        if (reveal.sourceUrl) {
+
+            const url = new URL(
+                reveal.sourceUrl,
+                document.baseURI
+            );
+
+            if (["https:", "http:"].includes(url.protocol)) {
+
                 const link = document.createElement("a");
 
-                // Set the link destination.
                 link.href = url.href;
-
-                // Display the full URL instead of the source title.
-                link.textContent = sourceUrl;
-
-                // Open the source in a separate browser tab.
+                link.textContent = "Read original source";
                 link.target = "_blank";
-
-                // Prevent the opened page from accessing this window.
                 link.rel = "noopener noreferrer";
-
-                // Assign the CSS class.
                 link.className = "evidence-source-link";
 
-                // Add the source link below the embedded page.
                 panel.appendChild(link);
             }
         }
-
-        // Create a fallback section for websites that block embedding.
-        const fallback = document.createElement("details");
-        // Expand the evidence section by default.
-        fallback.open = true;
-        // Inspect the complete verified backend response.
-        console.log("REVEAL DATA:", reveal);
-
-        fallback.className = "evidence-fallback";
-
-        // Create the expandable section heading.
-        const summary = document.createElement("summary");
-
-        summary.textContent = "Read verified evidence";
-
-        // Create the evidence text.
-        const evidenceText = document.createElement("p");
-
-        // Display the curated evidence from the backend.
-        evidenceText.textContent =
-            reveal.evidence ||
-            reveal.explanation ||
-            "Evidence text is unavailable.";
-
-        // Assemble the fallback section.
-        fallback.appendChild(summary);
-        fallback.appendChild(evidenceText);
-
-        // Add the fallback section to the information screen.
-        panel.appendChild(fallback);
     }
 }
