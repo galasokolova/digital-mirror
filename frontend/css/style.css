@@ -239,9 +239,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* ==========================================
-   TRUST SLIDER
-   ========================================== */
+/* TRUST SLIDER */
 
 #arduino-simulator label {
   display: block;
@@ -306,9 +304,7 @@ body {
   text-align: right;
 }
 
-/* ==========================================
-   NAVIGATION BUTTONS
-   ========================================== */
+/* NAVIGATION BUTTONS */
 
 .navigation-buttons {
   display: flex;
@@ -382,9 +378,7 @@ body {
   cursor: not-allowed;
 }
 
-/* ==========================================
-   RESPONSIVE LAYOUT
-   ========================================== */
+/* RESPONSIVE LAYOUT */
 
 @media (max-width: 1000px) {
   body {
@@ -436,4 +430,119 @@ body {
   .trust-labels {
     font-size: 10px;
   }
+}
+
+/* ==========================================
+   VERIFIED ANSWER
+   ========================================== */
+
+/* Verified answer and explanation container. */
+#verified-answer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  padding: 20px 10px;
+  margin-bottom: 20px;
+}
+
+/* Keep the container hidden before confirmation. */
+#verified-answer-container[hidden] {
+  display: none !important;
+}
+
+/* Verified TRUE or FALSE label. */
+#verified-answer {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  flex-shrink: 0;
+}
+
+/* Verified answer colors. */
+#verified-answer[data-answer="TRUE"] {
+  color: #00ffc8;
+}
+
+#verified-answer[data-answer="FALSE"] {
+  color: #ff526d;
+}
+
+#verified-answer[data-answer="UNKNOWN"] {
+  color: #999999;
+}
+
+/* Correct explanation beside the verified answer. */
+#verified-explanation {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   INFORMATION EVIDENCE
+   ========================================== */
+
+/* Evidence replaces the original video. */
+#information-evidence {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 12px;
+  overflow: auto;
+
+  background: #101820;
+  color: #ffffff;
+}
+
+/* Original source title. */
+.evidence-heading {
+  margin: 0;
+
+  color: #00ffc8;
+  font-size: 18px;
+}
+
+/* Embedded source page. */
+.evidence-iframe {
+  flex: 1 0 120px;
+
+  width: 100%;
+  min-height: 120px;
+
+  border: none;
+  background: #ffffff;
+}
+
+/* Full source URL. */
+.evidence-source-link {
+  display: block;
+
+  color: #00ffc8;
+  font-size: 18px;
+  font-weight: bold;
+
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Curated textual evidence. */
+.evidence-fallback {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Evidence summary. */
+.evidence-fallback summary {
+  color: #00ffc8;
+  cursor: pointer;
 }

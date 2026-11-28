@@ -1,214 +1,235 @@
+// Coordinates the interaction flow, interface, media,
+// visual effects and machine dialogue.
 class ArduinoSimulator {
 
     constructor(flow) {
+
+        // Shared state machine.
         this.flow = flow;
+
+        // Prevent concurrent user operations.
         this.busy = false;
 
-        this.createPanel();
+        // Initialize independent components.
+        this.panel = new ControlPanel(flow);
+
+        this.informationVideo = new InformationVideo();
+
+        this.effects = new RoundEffects();
+
+        this.dialogue = new MachineDialogue(flow);
+
+        // Connect interface events to controller actions.
+        this.bindEvents();
+
+        // Render the initial state.
         this.updateUI();
     }
 
-    createPanel() {
-        const oldPanel = document.getElementById("arduino-simulator");
-        if (oldPanel) oldPanel.remove();
+    // Connect user interface events.
+    bindEvents() {
 
-        this.panel = document.createElement("section");
-        this.panel.id = "arduino-simulator";
+        this.panel.bindEvents({
 
-        this.panel.innerHTML = `
+            onScoreChange: score => {
 
-            <div id="statement-container">
+                this.flow.setHumanScore(score);
 
-                <div id="statement-label">
-                    STATEMENT
-                </div>
+                this.updateUI();
+            },
 
-                <div id="spoken-statement">
-                    Press START to begin.
-                </div>
+            onNext: () => {
 
-            </div>
+                this.run(() => this.startNext());
+            },
 
-            <h3>DIGITAL MIRROR CONTROLLER</h3>
-            <p>Arduino simulation mode</p>
+            onConfirm: () => {
 
-            <div id="sim-phase">PHASE: IDLE</div>
-
-            <label for="sim-pot">
-                HOW MUCH DO YOU BELIEVE THIS CLAIM?
-            </label>
-
-            <div class="trust-control">
-                <input
-                    id="sim-pot"
-                    type="range"
-                    min="0"
-                    max="1023"
-                    step="1"
-                    value="512"
-                >
-                <output id="sim-score">0.50</output>
-            </div>
-
-            <div class="trust-labels">
-                <span>REFUTES</span>
-                <span>UNSURE</span>
-                <span>SUPPORTS</span>
-            </div>
-
-            <div class="navigation-buttons">
-                <button id="sim-next" type="button">
-                    START/NEXT
-                </button>
-
-                <button id="sim-confirm" type="button">
-                    CONFIRM
-                </button>
-            </div>
-
-            <div id="sim-status" aria-live="polite">
-                Ready
-            </div>
-        `;
-
-        document.body.appendChild(this.panel);
-        this.informationVideo = new InformationVideo();
-
-        this.pot = this.panel.querySelector("#sim-pot");
-        this.nextButton = this.panel.querySelector("#sim-next");
-        this.confirmButton = this.panel.querySelector("#sim-confirm");
-        this.status = this.panel.querySelector("#sim-status");
-
-        this.pot.addEventListener("input", () => {
-            const score = Number(this.pot.value) / 1023;
-
-            this.flow.setHumanScore(score);
-            // window.setHumanPreviewIntensity?.(score);
-            this.updateUI();
+                this.run(() => this.confirmRound());
+            }
         });
-
-
-        this.nextButton.addEventListener("click", async () => {
-            await this.run(async () => {
-
-                // 1. Load and analyze the next claim
-                window.machineMask?.stopSpeech?.();
-                await this.flow.next();
-
-                // 2. Reset previous visual distortions
-                window.resetHumanMirror?.();
-                window.machineFrame?.reset();
-                window.machineInterference?.setDistortion(0);
-
-                // 3. Update machine prediction
-                window.machineMask?.setAnalysis?.(this.flow.analysis);
-
-                // 4. Reset human evaluation to the middle position
-                this.pot.value = 512;
-                this.flow.setHumanScore(512 / 1023);
-                //window.setHumanPreviewIntensity?.(512 / 1023);
-
-                // 5. Display the new claim
-                await this.informationVideo.loadClaim(
-                    this.flow.claim
-                );
-
-                this.status.textContent = "Evaluate the statement.";
-            });
-        });
-
-
-
-        this.confirmButton.addEventListener("click", async () => {
-            await this.run(async () => {
-
-                // 1. Send human evaluation to Spring Boot.
-                // Backend compares human and machine predictions
-                // against verified truth.
-                const result = await this.flow.confirm();
-
-                const humanDistortion = Number(result.humanDistortion);
-                const machineDistortion = Number(result.machineDistortion);
-
-                if (
-                    !Number.isFinite(humanDistortion) ||
-                    !Number.isFinite(machineDistortion)
-                ) {
-                    throw new Error("Invalid distortion values from backend");
-                }
-
-                console.log("CONFIRM RESULT:", result);
-
-                // 2. Human Mirror
-                window.setHumanDistortion?.(humanDistortion);
-
-                // 3. Machine Mirror — border needles
-                window.machineFrame?.setDistortion(machineDistortion);
-
-                // 4. Machine Mirror — CRT interference
-                window.machineInterference?.setDistortion(machineDistortion);
-
-                // 5. Display results
-                this.status.textContent =
-                    `Human distortion: ${humanDistortion.toFixed(2)}
-             | Machine distortion: ${machineDistortion.toFixed(2)}`;
-
-                const reveal = await this.flow.reveal();
-
-                console.log("REVEAL:", reveal);
-
-                // Machine emotional dialogue
-                await window.machineMask?.speakPrediction?.(
-                    result.humanScore,
-                    result.machineScore,
-                    reveal.verifiedLabel
-                );
-            });
-        });
-
     }
 
-    async run(action) {
-        if (this.busy) return;
+    // START / NEXT
 
-        this.busy = true;
+    async startNext() {
+
+        // Stop dialogue from the previous round.
+        this.dialogue.stop();
+
+        // Greet the participant before the first claim.
+        if (this.flow.phase === "IDLE") {
+
+            await this.dialogue.greet();
+        }
+
+        // Remove previous evidence and stop media.
+        this.informationVideo.reset();
+
+        this.informationVideo.statement.textContent =
+            "Loading statement...";
+
+        this.panel.setStatus("Loading statement...");
+
+        // Request the next claim and machine prediction.
+        const pending = this.flow.next();
+
         this.updateUI();
 
         try {
-            await action();
+
+            await pending;
+
+            // Reset visual effects.
+            this.effects.reset();
+
+            // Reset the virtual potentiometer.
+            this.panel.resetPotentiometer();
+
+            this.updateUI();
+
+            // Play the claim video.
+            this.panel.setStatus("Watch the video.");
+
+            await this.informationVideo.loadClaim(
+                this.flow.claim,
+                () => {
+                    this.panel.setStatus(
+                        "Press PLAY to start the video."
+                    );
+                }
+            );
+
+            // Transition to the evaluation phase.
+            this.flow.videoEnded();
+
+            // Initialize the neutral human evaluation.
+            this.flow.setHumanScore(512 / 1023);
+
+            // Display the machine prediction.
+            window.machineMask?.setAnalysis?.(
+                this.flow.analysis
+            );
+
+            this.panel.setStatus("Evaluate the statement.");
+
+            this.updateUI();
+
+            // Invite the human participant to evaluate the claim.
+            await this.dialogue.inviteEvaluation();
+
         } catch (error) {
+
+            // Recover from a failed presentation.
+            this.flow.presentationFailed();
+
+            if (this.flow.phase === "IDLE") {
+
+                this.informationVideo.reset();
+
+                this.informationVideo.statement.textContent =
+                    "Press START to begin.";
+            }
+
+            throw error;
+        }
+    }
+
+    // CONFIRM
+
+    async confirmRound() {
+
+        // Submit the evaluation only once.
+        const isNewConfirmation =
+            this.flow.phase === "CHOOSING";
+
+        if (isNewConfirmation) {
+
+            const pending = this.flow.confirm();
+
+            this.updateUI();
+
+            await pending;
+        }
+
+        // Read the backend confirmation result.
+        const result = this.flow.confirmation;
+
+        // Compare evaluations before revealing the truth.
+        // Skip repeated dialogue when retrying a failed reveal.
+        if (isNewConfirmation) {
+
+            this.panel.setStatus(
+                "Comparing evaluations..."
+            );
+
+            await this.dialogue.compareEvaluations();
+        }
+
+        // Apply the visual distortion calculated by the backend.
+        const distortion = this.effects.apply(result);
+
+        this.panel.setStatus(
+            `Human distortion: ${distortion.human.toFixed(2)} | ` +
+            `Machine distortion: ${distortion.machine.toFixed(2)}`
+        );
+
+        // Request the verified answer and evidence.
+        const pendingReveal = this.flow.reveal();
+
+        this.updateUI();
+
+        const reveal = await pendingReveal;
+
+        // Display the verified answer.
+        this.updateUI();
+
+        // Display the evidence on the information screen.
+        await this.informationVideo.showEvidence(reveal);
+
+        // Generate a reaction to the verified result.
+        await this.dialogue.reactToTruth();
+    }
+
+    // ACTION MANAGEMENT
+
+    // Serialize user actions and recover from errors.
+    async run(action) {
+
+        if (this.busy) return;
+
+        this.busy = true;
+
+        try {
+
+            this.updateUI();
+
+            await action();
+
+        } catch (error) {
+
             console.error(error);
-            this.status.textContent = error.message;
+
+            this.panel.setStatus(error.message);
+
         } finally {
+
             this.busy = false;
+
             this.updateUI();
         }
     }
 
+    // Delegate interface rendering to ControlPanel.
     updateUI() {
-        const phase = this.flow.phase;
 
-        this.panel.querySelector("#sim-phase").textContent =
-            `PHASE: ${phase}`;
-
-        this.panel.querySelector("#sim-score").textContent =
-            this.flow.humanScore.toFixed(2);
-
-        this.pot.disabled =
-            this.busy || phase !== "CHOOSING";
-
-        this.nextButton.disabled =
-            this.busy ||
-            phase === "ANALYZING" ||
-            phase === "CONFIRMING" ||
-            phase === "ANIMATING";
-
-        this.confirmButton.disabled =
-            this.busy || phase !== "CHOOSING";
+        this.panel.render(this.busy);
     }
 }
 
+// Initialize the main controller after the document is ready.
 window.addEventListener("DOMContentLoaded", () => {
+
     window.arduinoSimulator =
         new ArduinoSimulator(interactionFlow);
 });

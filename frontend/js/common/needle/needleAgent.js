@@ -1,5 +1,6 @@
 // Shared particle behavior; rendering is delegated to the owning canvas.
 class NeedleAgent {
+
   constructor(x, y, options = {}) {
     this.x = x; this.y = y;
     this.stepSize = options.stepSize ?? 4;
@@ -10,17 +11,21 @@ class NeedleAgent {
     this.g = options.g ?? 0;
     this.b = options.b ?? 0;
   }
+
   update(intensity, width, height, pixels = null) {
     const level = Math.max(0, Math.min(1, intensity));
     const directions = [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
     const steps = Math.floor(3 + 17 * level);
+
     for (let i = 0; i < steps; i++) {
       const [dx, dy] = directions[Math.floor(Math.random() * directions.length)];
       this.x = Math.max(0, Math.min(width - 1, this.x + dx * this.stepSize));
       this.y = Math.max(0, Math.min(height - 1, this.y + dy * this.stepSize));
+
       if (pixels && pixels.length >= width * height * 4) {
         const offset = (Math.floor(this.x) + Math.floor(this.y) * width) * 4;
         const distance = Math.hypot(pixels[offset]-this.r, pixels[offset+1]-this.g, pixels[offset+2]-this.b);
+
         if (distance < 30) {
           this.r = (this.r + 0.2) % 256;
           this.g = (this.g + 0.5) % 256;
@@ -30,6 +35,7 @@ class NeedleAgent {
     }
     this.life -= 3 - 2.2 * level;
   }
+
   renderP5(pg, intensity) {
     const level = Math.max(0, Math.min(1, intensity));
     const small = (this.diameter + 5) * (0.8 + 1.2 * level);
@@ -47,6 +53,7 @@ class NeedleAgent {
     pg.stroke(this.r, this.g, this.b, this.life * 0.9);
     pg.line(this.x, this.y, this.x + rand(small), this.y + rand(small));
   }
+
   renderCanvas(ctx, intensity, width, height) {
     const edge = Math.min(this.x, this.y, width - this.x, height - this.y);
     const fade = Math.pow(Math.max(0, 1 - edge / 100), 2);
@@ -60,9 +67,11 @@ class NeedleAgent {
       ctx.lineTo(this.x + (Math.random()-.5)*len*2*scale, this.y + (Math.random()-.5)*len*2*scale);
       ctx.stroke();
     };
+
     line(this.r,this.g,this.b,alpha);
     if (Math.random()<0.25) line(0,220,80,alpha*.7,1.5);
     if (Math.random()<0.06) line(20,80,255,alpha*.7,2);
   }
+
   isDead() { return this.life <= 0; }
 }

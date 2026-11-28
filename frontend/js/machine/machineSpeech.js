@@ -5,7 +5,7 @@ class MachineSpeech {
         this.speechId = 0;
 
         this.finalMessage =
-            "But I'm just a machine. Let's look at the evidence.";
+            "But I'm just a machine, let's look at the evidence.";
     }
 
     // ==========================================
@@ -24,7 +24,7 @@ class MachineSpeech {
 
         if (support >= 70) {
             return {
-                text: "Yes. That sounds quite convincing to me.",
+                text: "Yes, That sounds quite convincing to me.",
                 rate: 0.90,
                 pitch: 0.80
             };
@@ -242,7 +242,7 @@ class MachineSpeech {
         }
 
         return {
-            text: "Hmm... That's fascinating. You see something quite different from what I see.",
+            text: "Hmm... That's fascinating You see something quite different from what I see.",
             rate: 0.85,
             pitch: 0.90
         };
@@ -367,6 +367,120 @@ class MachineSpeech {
             await new Promise(resolve => {
                 setTimeout(resolve, 700);
             });
+        }
+    }
+
+    // Generate and pronounce a response for the current phase.
+    async speakPhase(phase, context = {}) {
+
+        // Check whether browser speech synthesis is available.
+        if (!("speechSynthesis" in window)) {
+            return;
+        }
+
+        // Stop any previous utterance.
+        this.stop();
+
+        // Identify the current speech operation.
+        const currentId = this.speechId;
+
+        try {
+
+            // Request a dynamic response from Spring Boot.
+            const response = await SpeechAPI.generate({
+                ...context,
+                phase
+            });
+
+            // Ignore outdated responses.
+            if (currentId !== this.speechId) {
+                return;
+            }
+
+            // Ignore empty responses during silent phases.
+            if (!response.text?.trim()) {
+                return;
+            }
+
+            // Select speech characteristics for each phase.
+            const voiceSettings = {
+
+                IDLE: {
+                    rate: 0.90,
+                    pitch: 1.05
+                },
+
+                CHOOSING: {
+                    rate: 0.85,
+                    pitch: 0.95
+                },
+
+                ANIMATING: {
+                    rate: 0.95,
+                    pitch: 1.10
+                },
+
+                REVEALED: {
+                    rate: 0.85,
+                    pitch: 0.85
+                }
+            };
+
+            const settings = voiceSettings[phase] || {
+                rate: 0.90,
+                pitch: 1.0
+            };
+
+            // Reuse the existing speech and facial animation system.
+            await this.speakAsync(
+                {
+                    text: response.text,
+                    rate: settings.rate,
+                    pitch: settings.pitch
+                },
+                currentId
+            );
+
+        } catch (error) {
+
+            console.error("Speech generation failed:", error);
+
+            // Ignore errors from outdated speech operations.
+            if (currentId !== this.speechId) {
+                return;
+            }
+
+            // Use existing predefined reactions if OpenAI is unavailable.
+            let reaction;
+
+            if (phase === "ANIMATING") {
+
+                reaction = this.getComparisonReaction(
+                    context.humanScore,
+                    context.machineScore
+                );
+
+            } else if (phase === "REVEALED") {
+
+                reaction = this.getTruthReaction(
+                    context.humanScore,
+                    context.machineScore,
+                    context.verifiedLabel
+                );
+
+            } else {
+
+                reaction = {
+                    text: phase === "IDLE"
+                        ? "Welcome to the Digital Mirror."
+                        : "How convincing did you find this claim?",
+
+                    rate: 0.85,
+                    pitch: 0.90
+                };
+            }
+
+            await this.speakAsync(reaction, currentId);
         }
     }
 

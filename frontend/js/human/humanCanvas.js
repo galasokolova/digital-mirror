@@ -1,6 +1,7 @@
 /**
  * Human Mirror
  * Mirrored webcam + FaceMesh + eye-centered needles.
+ * Distortion = |Truth - Evaluation|
  * Distortion is activated only after CONFIRM.
  */
 
