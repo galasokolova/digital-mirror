@@ -1,13 +1,13 @@
 [
   {
-    "id": "fact-001",
-    "claim": "Venus is the hottest planet in the Solar System.",
-    "evidence": "NASA reports that Venus is the hottest planet in the Solar System, with a mean surface temperature of about 464 degrees Celsius; Mercury is closer to the Sun but cooler on average.",
-    "wikiTitle": "Venus",
-    "verifiedLabel": "SUPPORTS",
-    "explanation": "Venus has the highest mean surface temperature, not Mercury.",
-    "sourceTitle": "NASA — Temperatures Across Our Solar System",
-    "sourceUrl": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
+    "id": "crimea-001",
+    "claim": "Russian troops did not participate in the seizure of Crimea in 2014.",
+    "evidence": "Russian military personnel participated in the seizure of Crimea in 2014. Russian special forces seized the Crimean parliament building, and Russian troops disarmed Ukrainian military units. Vladimir Putin later acknowledged the involvement of Russian servicemen. The European Court of Human Rights established that Russia exercised effective control over Crimea from 27 February 2014.",
+    "wikiTitle": "Annexation of Crimea by the Russian Federation",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Russian troops seized and occupied Ukrainian Crimea in 2014.",
+    "sourceTitle": "European Court of Human Rights — Ukraine v. Russia (re Crimea)",
+    "sourceUrl": "https://hudoc.echr.coe.int/?i=001-207622"
   },
   {
     "id": "fact-002",

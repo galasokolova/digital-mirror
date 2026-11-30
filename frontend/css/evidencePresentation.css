@@ -1,0 +1,338 @@
+/* ==========================================
+   VERIFIED FACT SUMMARY
+   ========================================== */
+
+#information-evidence.fact-summary {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(8px, 1.5vw, 20px);
+
+    padding: clamp(16px, 2vw, 32px);
+
+    text-align: center;
+
+    background: #080b10;
+
+    overflow-y: auto;
+}
+
+.fact-label {
+
+    color: #8fa5b5;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+
+    letter-spacing: 4px;
+}
+
+.fact-verdict {
+
+    font-family: "Courier New", monospace;
+    font-size: clamp(16px, 1.8vw, 28px);
+
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    margin: 0;
+}
+
+.fact-verdict.refuted {
+    color: #ff526f;
+}
+
+.fact-verdict.supported {
+    color: #00ffc8;
+}
+
+.fact-verdict.unverified {
+    color: #b9c5d0;
+}
+
+.fact-text {
+
+    font-size: clamp(18px, 2vw, 34px);
+    font-weight: 500;
+
+    line-height: 1.35;
+
+    color: #ffffff;
+
+    margin: 0;
+}
+
+.fact-source {
+
+    font-size: 12px;
+
+    color: #8fa5b5;
+
+    line-height: 1.4;
+}
+
+.fact-summary > * {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   EVIDENCE NAVIGATION BUTTONS
+   ========================================== */
+
+.evidence-button {
+
+    padding: 14px 20px;
+
+    border: 1px solid #00bda6;
+    border-radius: 5px;
+
+    background: transparent;
+    color: #00ffc8;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition:
+            background 0.3s,
+            box-shadow 0.3s;
+}
+
+.evidence-button:hover {
+
+    background: #123b37;
+
+    box-shadow: 0 0 20px #00ffc820;
+}
+
+.evidence-button:disabled {
+
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ==========================================
+   SCREEN TRANSFORMATION
+   ========================================== */
+
+:root {
+
+    --evidence-transition: 1800ms;
+
+    --evidence-easing:
+            cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.canvas-row.presentation-ready {
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    height: var(--normal-row-height);
+
+    transition:
+            grid-template-columns
+            var(--evidence-transition)
+            var(--evidence-easing),
+
+            height
+            var(--evidence-transition)
+            var(--evidence-easing),
+
+            gap
+            var(--evidence-transition)
+            var(--evidence-easing);
+}
+
+.canvas-row.presentation-ready > div {
+
+    height: 100%;
+
+    min-height: 0;
+
+    aspect-ratio: auto;
+
+    transition: opacity 1400ms ease-in-out;
+}
+
+/* Expanded layout */
+
+body.evidence-mode .canvas-row {
+
+    grid-template-columns:
+        minmax(0, 0fr)
+        minmax(0, 3fr)
+        minmax(0, 0fr);
+
+    height: calc(100dvh - 130px);
+
+    gap: 0;
+}
+
+body.evidence-mode #human-canvas-container,
+body.evidence-mode #side-canvas-container {
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+body.evidence-mode #information-container {
+
+    background: #080b10;
+}
+
+/* ==========================================
+   CONTROL PANEL IN EVIDENCE MODE
+   ========================================== */
+
+body.evidence-mode #arduino-simulator {
+
+    margin-top: 12px;
+    padding: 12px;
+
+    background: transparent;
+
+    border-color: transparent;
+}
+
+body.evidence-mode #statement-container,
+body.evidence-mode #verified-answer-container,
+body.evidence-mode .trust-control,
+body.evidence-mode .trust-labels,
+body.evidence-mode #sim-confirm,
+body.evidence-mode #sim-status {
+
+    display: none !important;
+}
+
+body.evidence-mode .navigation-buttons {
+
+    margin-top: 0;
+
+    justify-content: center;
+}
+
+body.evidence-mode #sim-next {
+
+    max-width: 280px;
+}
+
+/* ==========================================
+   EXPANDED DOCUMENTARY EVIDENCE
+   ========================================== */
+
+body.evidence-mode #information-evidence {
+
+    padding: clamp(20px, 4vw, 60px) !important;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #41625e #080b10;
+}
+
+body.evidence-mode .evidence-heading {
+
+    font-size: clamp(24px, 3vw, 42px);
+
+    text-align: center;
+}
+
+body.evidence-mode .evidence-gallery {
+
+    max-width: 1200px;
+
+    margin: 20px auto;
+}
+
+body.evidence-mode .evidence-gallery img {
+
+    height: clamp(220px, 45vh, 500px) !important;
+}
+
+body.evidence-mode .evidence-gallery figcaption {
+
+    font-size: 16px !important;
+}
+
+body.evidence-mode #information-evidence section {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+body.evidence-mode #information-evidence p {
+
+    font-size: clamp(16px, 1.5vw, 22px) !important;
+
+    line-height: 1.6;
+}
+
+.evidence-back-button {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+
+    align-self: flex-start;
+
+    background: #080b10;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .canvas-row.presentation-ready {
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+    }
+
+    .canvas-row.presentation-ready > div {
+
+        height: auto;
+
+        aspect-ratio: 4 / 3;
+    }
+
+    body.evidence-mode .canvas-row {
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+    }
+
+    body.evidence-mode #human-canvas-container,
+    body.evidence-mode #side-canvas-container {
+
+        display: none;
+    }
+
+    body.evidence-mode #information-container {
+
+        aspect-ratio: auto;
+
+        height: calc(100dvh - 130px);
+    }
+}
