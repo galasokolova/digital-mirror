@@ -1,32 +1,35 @@
-// Coordinates the interaction flow, interface, media,
-// visual effects and machine dialogue.
+// Coordinates interaction, media, visual effects
+// and documentary presentations.
+
 class ArduinoSimulator {
 
     constructor(flow) {
 
-        // Shared state machine.
         this.flow = flow;
 
-        // Prevent concurrent user operations.
         this.busy = false;
 
-        // Initialize independent components.
         this.panel = new ControlPanel(flow);
 
-        this.informationVideo = new InformationVideo();
+        this.informationVideo =
+            new InformationVideo();
+
+        this.evidencePresentation =
+            new EvidencePresentation();
 
         this.effects = new RoundEffects();
 
         this.dialogue = new MachineDialogue(flow);
 
-        // Connect interface events to controller actions.
         this.bindEvents();
 
-        // Render the initial state.
         this.updateUI();
     }
 
-    // Connect user interface events.
+    // ==========================================
+    // EVENT HANDLERS
+    // ==========================================
+
     bindEvents() {
 
         this.panel.bindEvents({
@@ -50,20 +53,21 @@ class ArduinoSimulator {
         });
     }
 
+    // ==========================================
     // START / NEXT
+    // ==========================================
 
     async startNext() {
 
-        // Stop dialogue from the previous round.
         this.dialogue.stop();
 
-        // Greet the participant before the first claim.
+        await this.evidencePresentation.collapse();
+
         if (this.flow.phase === "IDLE") {
 
             await this.dialogue.greet();
         }
 
-        // Remove previous evidence and stop media.
         this.informationVideo.reset();
 
         this.informationVideo.statement.textContent =
@@ -71,7 +75,6 @@ class ArduinoSimulator {
 
         this.panel.setStatus("Loading statement...");
 
-        // Request the next claim and machine prediction.
         const pending = this.flow.next();
 
         this.updateUI();
@@ -80,47 +83,44 @@ class ArduinoSimulator {
 
             await pending;
 
-            // Reset visual effects.
             this.effects.reset();
 
-            // Reset the virtual potentiometer.
             this.panel.resetPotentiometer();
 
             this.updateUI();
 
-            // Play the claim video.
             this.panel.setStatus("Watch the video.");
 
             await this.informationVideo.loadClaim(
+
                 this.flow.claim,
+
                 () => {
+
                     this.panel.setStatus(
                         "Press PLAY to start the video."
                     );
                 }
             );
 
-            // Transition to the evaluation phase.
             this.flow.videoEnded();
 
-            // Initialize the neutral human evaluation.
             this.flow.setHumanScore(512 / 1023);
 
-            // Display the machine prediction.
             window.machineMask?.setAnalysis?.(
                 this.flow.analysis
             );
 
-            this.panel.setStatus("Evaluate the statement.");
+            this.panel.setStatus(
+                "Evaluate the statement."
+            );
 
             this.updateUI();
 
-            // Invite the human participant to evaluate the claim.
             await this.dialogue.inviteEvaluation();
 
         } catch (error) {
 
-            // Recover from a failed presentation.
             this.flow.presentationFailed();
 
             if (this.flow.phase === "IDLE") {
@@ -135,11 +135,12 @@ class ArduinoSimulator {
         }
     }
 
+    // ==========================================
     // CONFIRM
+    // ==========================================
 
     async confirmRound() {
 
-        // Submit the evaluation only once.
         const isNewConfirmation =
             this.flow.phase === "CHOOSING";
 
@@ -152,11 +153,8 @@ class ArduinoSimulator {
             await pending;
         }
 
-        // Read the backend confirmation result.
         const result = this.flow.confirmation;
 
-        // Compare evaluations before revealing the truth.
-        // Skip repeated dialogue when retrying a failed reveal.
         if (isNewConfirmation) {
 
             this.panel.setStatus(
@@ -166,34 +164,110 @@ class ArduinoSimulator {
             await this.dialogue.compareEvaluations();
         }
 
-        // Apply the visual distortion calculated by the backend.
         const distortion = this.effects.apply(result);
 
         this.panel.setStatus(
+
             `Human distortion: ${distortion.human.toFixed(2)} | ` +
+
             `Machine distortion: ${distortion.machine.toFixed(2)}`
         );
 
-        // Request the verified answer and evidence.
+        // Allow both mirrors to display distortion.
+        await this.evidencePresentation.waitForDistortion();
+
         const pendingReveal = this.flow.reveal();
 
         this.updateUI();
 
         const reveal = await pendingReveal;
 
-        // Display the verified answer.
+        // Display a short verified fact.
+        this.showVerifiedFact(reveal);
+
+        this.panel.setStatus(
+            "Explore the evidence or continue."
+        );
+
         this.updateUI();
 
-        // Display the evidence on the information screen.
-        await this.informationVideo.showEvidence(reveal);
-
-        // Generate a reaction to the verified result.
         await this.dialogue.reactToTruth();
     }
 
-    // ACTION MANAGEMENT
+    // ==========================================
+    // VERIFIED FACT
+    // ==========================================
 
-    // Serialize user actions and recover from errors.
+    showVerifiedFact(reveal) {
+
+        this.informationVideo.showFact(
+
+            reveal,
+
+            () => {
+
+                this.run(
+                    () => this.exploreEvidence()
+                );
+            }
+        );
+    }
+
+    // ==========================================
+    // EXPLORE EVIDENCE
+    // ==========================================
+
+    async exploreEvidence() {
+
+        if (this.flow.phase !== "REVEALED") {
+
+            return;
+        }
+
+        const reveal = this.flow.revealData;
+
+        if (!reveal) return;
+
+        const evidence =
+            EVIDENCE_REGISTRY[reveal.claimId];
+
+        if (!evidence?.scenes?.length) return;
+
+        this.dialogue.stop();
+
+        this.panel.setStatus(
+            "Playing documentary evidence..."
+        );
+
+        try {
+
+            // Expand the information screen.
+            await this.evidencePresentation.expand();
+
+            // Play all documentary scenes.
+            await this.informationVideo.playEvidence(
+                reveal
+            );
+
+        } finally {
+
+            // Restore the original layout even after an error.
+            this.showVerifiedFact(reveal);
+
+            await this.evidencePresentation.collapse();
+
+            this.updateUI();
+        }
+
+        this.panel.setStatus(
+            "Evidence presentation completed."
+        );
+    }
+
+    // ==========================================
+    // ACTION MANAGEMENT
+    // ==========================================
+
     async run(action) {
 
         if (this.busy) return;
@@ -220,14 +294,31 @@ class ArduinoSimulator {
         }
     }
 
-    // Delegate interface rendering to ControlPanel.
+    // ==========================================
+    // UI
+    // ==========================================
+
     updateUI() {
 
         this.panel.render(this.busy);
+
+        document.body.classList.toggle(
+
+            "round-revealed",
+
+            this.flow.phase === "REVEALED"
+        );
+
+        document.querySelectorAll(
+            ".evidence-button"
+        ).forEach(button => {
+
+            button.disabled = this.busy;
+        });
     }
 }
 
-// Initialize the main controller after the document is ready.
+// Initialize the main application controller.
 window.addEventListener("DOMContentLoaded", () => {
 
     window.arduinoSimulator =
