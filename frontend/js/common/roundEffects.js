@@ -1,49 +1,33 @@
-// Manages visual effects associated with each evaluation round.
+/**
+ * Manages human mirror distortion.
+ */
 class RoundEffects {
 
-    // Reset both participants before a new claim.
     reset() {
 
         window.resetHumanMirror?.();
-
-        window.machineFrame?.reset?.();
-
-        window.machineInterference?.setDistortion?.(0);
     }
 
-    // Apply the distortion values calculated by the backend.
     apply(result) {
 
-        const human = Number(result.humanDistortion);
-        const machine = Number(result.machineDistortion);
+        const human = Number(
+            result?.humanDistortion
+        );
 
-        // Validate distortion values before applying visual effects.
         if (
-            result.humanDistortion == null ||
-            result.machineDistortion == null ||
-            ![human, machine].every(value =>
-                Number.isFinite(value) &&
-                value >= 0 &&
-                value <= 1
-            )
+            result?.humanDistortion == null ||
+            !Number.isFinite(human) ||
+            human < 0 ||
+            human > 1
         ) {
+
             throw new Error(
-                "Invalid distortion values from backend"
+                "Invalid human distortion value."
             );
         }
 
-        // Apply human mirror distortion.
-        window.setHumanDistortion?.(human);
+        window.mirrorController.showDistortion(human);
 
-        // Apply machine mirror distortion.
-        window.machineFrame?.setDistortion?.(machine);
-
-        window.machineInterference?.setDistortion?.(machine);
-
-        // Return validated values to the controller.
-        return {
-            human,
-            machine
-        };
+        return { human };
     }
 }

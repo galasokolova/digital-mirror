@@ -2,28 +2,57 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
   <title>Digital Mirror</title>
 
+  <!-- Stylesheets -->
+
   <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/mirror.css">
+
   <link rel="stylesheet" href="css/evidencePresentation.css">
+
   <link rel="stylesheet" href="css/evidenceAnimation.css">
 
+  <link rel="stylesheet" href="css/evaluationDisplay.css">
+
+  <link rel="stylesheet" href="css/installationLayout.css">
+
+  <!-- External libraries -->
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
   <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+
 </head>
 
 <body>
 
 <div class="canvas-row">
 
-  <!-- Human Mirror -->
-  <div id="human-canvas-container"></div>
+  <!-- Unified Mirror -->
 
-  <!-- Information -->
+  <div id="mirror-container"
+       data-mode="machine">
+
+    <!-- Human reflection -->
+
+    <div id="human-canvas-container"></div>
+
+    <!-- Machine reflection -->
+
+    <div id="side-canvas-container"></div>
+
+  </div>
+
+  <!-- Information screen -->
+
   <div id="information-container">
 
     <video
@@ -35,61 +64,61 @@
 
   </div>
 
-  <!-- Machine Mirror -->
-  <div id="side-canvas-container"></div>
-
 </div>
 
 <!-- Shared application logic -->
+
 <script src="js/common/claimApi.js"></script>
 <script src="js/common/speechApi.js"></script>
 <script src="js/common/interactionFlow.js"></script>
 
-<!-- Information -->
+<!-- Information screen -->
+
 <script src="js/information/videoRegistry.js"></script>
 <script src="js/information/evidenceRegistry.js"></script>
 <script src="js/information/evidenceSequence.js"></script>
 <script src="js/information/evidencePresentation.js"></script>
 <script src="js/information/informationVideo.js"></script>
 
-<!-- Shared needle engine -->
-<script src="js/common/needle/needleAgent.js"></script>
-<script src="js/common/needle/needleSystem.js"></script>
+<!-- Shared face tracking -->
+
+<script src="js/mirror/faceTracker.js"></script>
+
+<!-- Unified mirror controller -->
+
+<script src="js/mirror/mirrorController.js"></script>
+
+<!-- Shattered mirror engine -->
+
+<script src="js/human/shatter/delaunay.js"></script>
+<script src="js/human/shatter/shard.js"></script>
+<script src="js/human/shatter/shardGenerator.js"></script>
+<script src="js/human/shatter/shardRenderer.js"></script>
+<script src="js/human/shatter/shatteredMirror.js"></script>
 
 <!-- Human Mirror -->
+
 <script src="js/human/generativeUtils.js"></script>
 <script src="js/human/humanCanvas.js"></script>
 
 <!-- Machine Mirror -->
+
 <script src="js/machine/machineSpeech.js"></script>
 <script src="js/machine/machineFaceGeometry.js"></script>
 <script src="js/machine/machineFaceRenderer.js"></script>
-<script src="js/machine/machineHUD.js"></script>
 <script src="js/machine/machineMask.js"></script>
-<script src="js/machine/machineFrame.js"></script>
-<script src="js/machine/machineInterference.js"></script>
 <script src="js/machine/machineDialogue.js"></script>
 
 <!-- Arduino components -->
+
 <script src="js/common/controlPanel.js"></script>
 <script src="js/common/roundEffects.js"></script>
+<script src="js/common/evaluationDisplay.js"></script>
 
 <!-- Main application controller -->
+
 <script src="js/common/arduinoSimulator.js"></script>
 
-<script>
-  window.addEventListener("DOMContentLoaded", () => {
-
-    const container = document.getElementById(
-            "side-canvas-container"
-    );
-
-    window.machineFrame = new MachineFrame(container);
-
-    window.machineInterference =
-            new MachineInterference(container);
-  });
-</script>
-
 </body>
+
 </html>

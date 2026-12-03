@@ -1,149 +1,180 @@
 /**
  * Human Mirror
- * Mirrored webcam + FaceMesh + eye-centered needles.
+ *
+ * Displays the shared webcam reflection and applies
+ * the shattered mirror distortion after confirmation.
+ *
  * Distortion = |Truth - Evaluation|
- * Distortion is activated only after CONFIRM.
  */
 
-let faceMesh;
-let video;
-let faces = [];
-
-const options = {
-  maxFaces: 1,
-  refineLandmarks: false,
-  flipHorizontal: false
-};
-
-let erosionBuffer;
+let reflectionBuffer;
 let vignetteLayer;
-let humanNeedles;
+let shatteredMirror;
 
-let humanDistortionConfirmed = false;
+let pendingHumanDistortion = null;
+
+// ==========================================
+// PRELOAD
+// ==========================================
 
 function preload() {
-  faceMesh = ml5.faceMesh(options);
+
+  window.faceTracker.preload();
 }
 
+// ==========================================
+// SETUP
+// ==========================================
+
 function setup() {
+
   const canvas = createCanvas(640, 480);
+
   canvas.parent("human-canvas-container");
 
   pixelDensity(1);
+
   frameRate(30);
 
-  erosionBuffer = createErosionLayer(width, height);
-  vignetteLayer = createVignetteLayer(width, height, 70);
+  // Create a buffer for the mirrored camera image.
+  reflectionBuffer = createGraphics(
+      width,
+      height
+  );
 
-  humanNeedles = new NeedleSystem({
-    maxAgents: 30,
-    spawnRate: 1,
-    agentOptions: {
-      life: 200
-    }
-  });
+  reflectionBuffer.pixelDensity(1);
 
-  video = createCapture(VIDEO);
-  video.size(width, height);
-  video.hide();
+  // Create the decorative vignette.
+  vignetteLayer = createVignetteLayer(
+      width,
+      height,
+      70
+  );
 
-  faceMesh.detectStart(video, gotFaces);
+  // Initialize the distortion effect.
+  shatteredMirror = new ShatteredMirror(
+      width,
+      height
+  );
+
+  // Initialize the shared webcam and FaceMesh.
+  window.faceTracker.initialize(
+      window,
+      width,
+      height
+  );
+
+  // Apply a distortion requested before setup completed.
+  if (pendingHumanDistortion !== null) {
+
+    shatteredMirror.setDistortion(
+        pendingHumanDistortion
+    );
+
+    pendingHumanDistortion = null;
+  }
 }
 
+// ==========================================
+// DRAW
+// ==========================================
+
 function draw() {
-  background(0);
 
-  if (!video) return;
+  // Skip rendering when the human mirror is hidden.
+  const mode = window.mirrorController?.getMode();
 
-  // Mirror the camera horizontally.
-  push();
-  translate(width, 0);
-  scale(-1, 1);
-  image(video, 0, 0, width, height);
-  pop();
+  if (mode && mode !== "human") return;
 
-  if (vignetteLayer) {
-    image(vignetteLayer, 0, 0);
-  }
-
-  // No distortion before CONFIRM.
-  if (!humanDistortionConfirmed) {
+  if (document.body.classList.contains("evidence-mode")) {
     return;
   }
 
-  video.loadPixels();
+  background(0);
 
-  const hasPixels =
-      video.pixels &&
-      video.pixels.length >= width * height * 4;
+  const video = window.faceTracker.getVideo();
 
-  if (hasPixels && humanNeedles) {
-
-    // Convert FaceMesh coordinates to mirrored coordinates.
-    const mirroredFaces = faces.map(face => ({
-      ...face,
-      keypoints: face.keypoints?.map(point => ({
-        ...point,
-        x: width - point.x
-      })) ?? []
-    }));
-
-    humanNeedles.spawnEyes(mirroredFaces);
-
-    humanNeedles.update(
-        width,
-        height,
-        video.pixels
-    );
-
-    humanNeedles.renderP5(erosionBuffer);
+  if (!video?.elt || video.elt.readyState < 2) {
+    return;
   }
 
-  // Slowly fade old marks.
-  erosionBuffer.push();
-  erosionBuffer.erase(3, 3);
-  erosionBuffer.rect(0, 0, width, height);
-  erosionBuffer.noErase();
-  erosionBuffer.pop();
+  updateReflection(video);
 
-  image(erosionBuffer, 0, 0);
-
-  // Display confirmed distortion.
-  push();
-  noStroke();
-  fill(0, 255, 200);
-  textFont("Courier New");
-  textSize(13);
-
-  text(
-      `HUMAN DISTORTION: ${humanNeedles.intensity.toFixed(2)}`,
-      20,
-      height - 20
+  // Render either the intact or shattered reflection.
+  shatteredMirror.render(
+      reflectionBuffer.canvas
   );
 
-  pop();
+  // Render the vignette above the reflection.
+  if (vignetteLayer) {
+
+    image(
+        vignetteLayer,
+        0,
+        0
+    );
+  }
 }
 
-function gotFaces(results) {
-  faces = results;
+// ==========================================
+// REFLECTION BUFFER
+// ==========================================
+
+function updateReflection(video) {
+
+  reflectionBuffer.background(0);
+
+  reflectionBuffer.push();
+
+  // Mirror the webcam horizontally.
+  reflectionBuffer.translate(width, 0);
+
+  reflectionBuffer.scale(-1, 1);
+
+  reflectionBuffer.image(
+      video,
+      0,
+      0,
+      width,
+      height
+  );
+
+  reflectionBuffer.pop();
 }
+
+// ==========================================
+// DISTORTION CONTROL
+// ==========================================
 
 /**
- * Called only after CONFIRM.
+ * Activates distortion after CONFIRM.
  */
 window.setHumanDistortion = function(value) {
-  if (!humanNeedles) return;
 
-  humanDistortionConfirmed = true;
-  humanNeedles.setDistortion(value);
+  if (value == null) return;
+
+  const intensity = Number(value);
+
+  if (!Number.isFinite(intensity)) return;
+
+  if (!shatteredMirror) {
+
+    pendingHumanDistortion = intensity;
+
+    return;
+  }
+
+  shatteredMirror.setDistortion(
+      intensity
+  );
 };
 
 /**
- * Called when NEXT loads a new claim.
+ * Restores the mirror for the next round.
  */
 window.resetHumanMirror = function() {
-  humanDistortionConfirmed = false;
 
-  humanNeedles?.reset();
-  erosionBuffer?.clear();
+  pendingHumanDistortion = null;
+
+  shatteredMirror?.reset();
 };

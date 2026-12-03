@@ -1,6 +1,8 @@
-// Coordinates interaction, media, visual effects
-// and documentary presentations.
-
+/**
+ * Coordinates the installation interaction,
+ * mirror transitions, machine dialogue,
+ * evaluations and documentary evidence.
+ */
 class ArduinoSimulator {
 
     constructor(flow) {
@@ -9,7 +11,14 @@ class ArduinoSimulator {
 
         this.busy = false;
 
+        this.introCompleted = false;
+
         this.panel = new ControlPanel(flow);
+
+        this.evaluationDisplay =
+            new EvaluationDisplay(this.panel.panel);
+
+        this.mirror = window.mirrorController;
 
         this.informationVideo =
             new InformationVideo();
@@ -22,6 +31,8 @@ class ArduinoSimulator {
         this.dialogue = new MachineDialogue(flow);
 
         this.bindEvents();
+
+        this.mirror.showMachine();
 
         this.updateUI();
     }
@@ -54,41 +65,113 @@ class ArduinoSimulator {
     }
 
     // ==========================================
+    // MACHINE SPEECH
+    // ==========================================
+
+    /**
+     * Displays the machine mask, plays its dialogue
+     * and optionally restores the human reflection.
+     */
+    async speakAsMachine(
+        phase,
+        context = {},
+        returnToHuman = true
+    ) {
+
+        this.mirror.showMachine();
+
+        await this.mirror.waitForTransition();
+
+        await this.dialogue.speak(
+            phase,
+            context
+        );
+
+        if (returnToHuman) {
+
+            this.mirror.showHuman();
+
+            await this.mirror.waitForTransition();
+        }
+    }
+
+    // ==========================================
+    // INTRODUCTION
+    // ==========================================
+
+    async playIntroduction() {
+
+        if (this.introCompleted) return;
+
+        this.informationVideo.reset();
+
+        this.informationVideo.statement.textContent = "";
+
+        this.panel.setStatus("Listen to the mirror.");
+
+        await this.speakAsMachine(
+            "IDLE",
+            {},
+            false
+        );
+
+        this.introCompleted = true;
+
+        this.informationVideo.statement.textContent =
+            "Press START to begin.";
+
+        this.panel.setStatus("Ready.");
+
+        this.updateUI();
+    }
+
+    // ==========================================
     // START / NEXT
     // ==========================================
 
     async startNext() {
 
+        // The first interaction activates the introduction.
+        if (!this.introCompleted) {
+
+            await this.playIntroduction();
+
+            return;
+        }
+
         this.dialogue.stop();
 
         await this.evidencePresentation.collapse();
 
-        if (this.flow.phase === "IDLE") {
-
-            await this.dialogue.greet();
-        }
-
         this.informationVideo.reset();
 
-        this.informationVideo.statement.textContent =
-            "Loading statement...";
+        this.evaluationDisplay.hide();
 
-        this.panel.setStatus("Loading statement...");
+        this.effects.reset();
 
-        const pending = this.flow.next();
-
-        this.updateUI();
+        this.panel.resetPotentiometer();
 
         try {
 
-            await pending;
+            this.informationVideo.statement.textContent = "";
 
-            this.effects.reset();
+            this.panel.setStatus("Loading statement...");
 
-            this.panel.resetPotentiometer();
+            // Retrieve the claim and machine evaluation.
+            const pending = this.flow.next();
 
             this.updateUI();
 
+            await pending;
+
+            // Introduce the video.
+            this.panel.setStatus("Listen to the mirror.");
+
+            await this.speakAsMachine(
+                "BEFORE_VIDEO"
+            );
+
+            // Display the human reflection during playback.
             this.panel.setStatus("Watch the video.");
 
             await this.informationVideo.loadClaim(
@@ -103,27 +186,39 @@ class ArduinoSimulator {
                 }
             );
 
+            // Move to the evaluation phase.
             this.flow.videoEnded();
 
-            this.flow.setHumanScore(512 / 1023);
+            this.flow.setHumanScore(0.5);
 
-            window.machineMask?.setAnalysis?.(
-                this.flow.analysis
+            this.updateUI();
+
+            // Ask the question immediately after playback.
+            this.panel.setStatus("Listen to the mirror.");
+
+            await this.speakAsMachine(
+
+                "CHOOSING",
+
+                {
+                    claim: this.flow.claim?.text
+                }
             );
 
+            // The human reflection is restored.
             this.panel.setStatus(
                 "Evaluate the statement."
             );
 
             this.updateUI();
 
-            await this.dialogue.inviteEvaluation();
-
         } catch (error) {
 
             this.flow.presentationFailed();
 
             if (this.flow.phase === "IDLE") {
+
+                this.mirror.showMachine();
 
                 this.informationVideo.reset();
 
@@ -146,52 +241,97 @@ class ArduinoSimulator {
 
         if (isNewConfirmation) {
 
+            // Submit the human evaluation.
             const pending = this.flow.confirm();
 
             this.updateUI();
 
             await pending;
-        }
 
-        const result = this.flow.confirmation;
+            const result = this.flow.confirmation;
 
-        if (isNewConfirmation) {
+            // Display both evaluation results.
+            this.evaluationDisplay.show(
+
+                result.humanScore,
+
+                result.machineScore
+            );
 
             this.panel.setStatus(
                 "Comparing evaluations..."
             );
 
-            await this.dialogue.compareEvaluations();
+            // Display the machine and pronounce both scores.
+            await this.speakAsMachine(
+
+                "ANIMATING",
+
+                {
+                    claim: this.flow.claim?.text,
+
+                    humanScore: result.humanScore,
+
+                    machineScore: result.machineScore
+                }
+            );
+
+        } else {
+
+            // Restore the human reflection when retrying.
+            this.mirror.showHuman();
+
+            await this.mirror.waitForTransition();
         }
 
-        const distortion = this.effects.apply(result);
-
-        this.panel.setStatus(
-
-            `Human distortion: ${distortion.human.toFixed(2)} | ` +
-
-            `Machine distortion: ${distortion.machine.toFixed(2)}`
+        // Apply human distortion only.
+        const distortion = this.effects.apply(
+            this.flow.confirmation
         );
 
-        // Allow both mirrors to display distortion.
+        console.log(
+            "[Human distortion]",
+            distortion.human
+        );
+
+        this.panel.setStatus(
+            "Observe your reflection."
+        );
+
+        // Allow the visitor to observe the distortion.
         await this.evidencePresentation.waitForDistortion();
 
+        // Retrieve the verified result.
         const pendingReveal = this.flow.reveal();
 
         this.updateUI();
 
         const reveal = await pendingReveal;
 
-        // Display a short verified fact.
+        // Display the verified fact on the information screen.
         this.showVerifiedFact(reveal);
+
+        this.updateUI();
+
+        // Introduce the verified evidence.
+        await this.speakAsMachine(
+
+            "REVEALED",
+
+            {
+                claim: this.flow.claim?.text,
+
+                verifiedLabel: reveal.verifiedLabel,
+
+                explanation: reveal.explanation
+            }
+        );
 
         this.panel.setStatus(
             "Explore the evidence or continue."
         );
 
         this.updateUI();
-
-        await this.dialogue.reactToTruth();
     }
 
     // ==========================================
@@ -214,7 +354,7 @@ class ArduinoSimulator {
     }
 
     // ==========================================
-    // EXPLORE EVIDENCE
+    // DOCUMENTARY EVIDENCE
     // ==========================================
 
     async exploreEvidence() {
@@ -231,43 +371,68 @@ class ArduinoSimulator {
         const evidence =
             EVIDENCE_REGISTRY[reveal.claimId];
 
-        if (!evidence?.scenes?.length) return;
+        if (!evidence?.scenes?.length) {
+
+            return;
+        }
 
         this.dialogue.stop();
 
-        this.panel.setStatus(
-            "Playing documentary evidence..."
-        );
-
         try {
+
+            // Introduce the documentary presentation.
+            await this.speakAsMachine(
+
+                "BEFORE_EVIDENCE",
+
+                {},
+
+                false
+            );
+
+            this.panel.setStatus(
+                "Playing documentary evidence..."
+            );
 
             // Expand the information screen.
             await this.evidencePresentation.expand();
 
-            // Play all documentary scenes.
+            // Play the documentary scenes.
             await this.informationVideo.playEvidence(
                 reveal
             );
 
         } finally {
 
-            // Restore the original layout even after an error.
+            // Restore the verified fact and normal layout.
             this.showVerifiedFact(reveal);
 
             await this.evidencePresentation.collapse();
 
+            this.mirror.showHuman();
+
             this.updateUI();
         }
+
+        // Comment on the completed evidence presentation.
+        await this.speakAsMachine(
+            "AFTER_EVIDENCE"
+        );
 
         this.panel.setStatus(
             "Evidence presentation completed."
         );
+
+        this.updateUI();
     }
 
     // ==========================================
     // ACTION MANAGEMENT
     // ==========================================
 
+    /**
+     * Prevents simultaneous interaction actions.
+     */
     async run(action) {
 
         if (this.busy) return;
@@ -295,7 +460,7 @@ class ArduinoSimulator {
     }
 
     // ==========================================
-    // UI
+    // USER INTERFACE
     // ==========================================
 
     updateUI() {
@@ -309,6 +474,24 @@ class ArduinoSimulator {
             this.flow.phase === "REVEALED"
         );
 
+        // Update the initial navigation button.
+        if (!this.introCompleted) {
+
+            this.panel.nextButton.textContent =
+                "ACTIVATE";
+
+        } else if (this.flow.phase === "IDLE") {
+
+            this.panel.nextButton.textContent =
+                "START";
+
+        } else {
+
+            this.panel.nextButton.textContent =
+                "NEXT";
+        }
+
+        // Prevent evidence interaction during active operations.
         document.querySelectorAll(
             ".evidence-button"
         ).forEach(button => {
@@ -318,7 +501,7 @@ class ArduinoSimulator {
     }
 }
 
-// Initialize the main application controller.
+// Initialize the installation controller.
 window.addEventListener("DOMContentLoaded", () => {
 
     window.arduinoSimulator =

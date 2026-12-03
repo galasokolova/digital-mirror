@@ -1,151 +1,104 @@
-// Render the animated mesh and eyes without owning speech state.
-function drawMachineFace(p, faceMesh, mouthLevel, time) {
-    const { ROWS, COLS } = MACHINE_FACE_CONFIG;
-        let points = [];
+/**
+ * Renders a solid silver machine face.
+ */
+class MachineFaceRenderer {
 
-        // Calculate animated geometry once
-        for (let i = 0; i <= ROWS; i++) {
-            let row = [];
+    constructor(p) {
 
-            for (let j = 0; j <= COLS; j++) {
-                let vertex = faceMesh[i][j];
+        this.p = p;
 
-                let x = vertex.x;
-                let y = vertex.y;
-                let z = vertex.z;
+        this.material = [
+            155,
+            160,
+            165
+        ];
 
-                z += 0.7 * p.sin(time + vertex.phase);
+        // Landmarks defining the inner mouth boundary.
+        this.innerMouth = new Set([
+            78, 191, 80, 81, 82,
+            13, 312, 311, 310, 415,
+            308, 324, 318, 402, 317,
+            14, 87, 178, 88, 95
+        ]);
+    }
 
-                // Mouth deformation
-                let mouth =
-                    machineFaceGauss(p, vertex.u, 0, 0.25) *
-                    machineFaceGauss(p, vertex.v, 0.53, 0.13);
+    /**
+     * Configures matte surface lighting.
+     */
+    configureLighting() {
 
-                let lipDirection = vertex.v > 0.53 ? 1 : -1;
+        const p = this.p;
 
-                y += mouthLevel * mouth * lipDirection;
+        p.ambientLight(85);
 
-                z -= mouthLevel * mouth * 0.25;
+        p.directionalLight(
+            220, 225, 230,
+            -0.5, 0.5, -1
+        );
 
-                row.push({
-                    x, y, z,
-                    phase: vertex.phase
-                });
-            }
+        p.directionalLight(
+            80, 90, 110,
+            1, -0.3, -0.5
+        );
 
-            points.push(row);
+        p.ambientMaterial(
+            ...this.material
+        );
+
+        p.noStroke();
+    }
+
+    /**
+     * Renders the triangulated face surface.
+     */
+    render(points, triangles) {
+
+        if (!points?.length ||
+            !triangles?.length) {
+
+            return;
         }
 
-        // Mesh lines
-        p.noFill();
-        p.stroke(70, 150, 190, 95);
-        p.strokeWeight(0.6);
+        const p = this.p;
 
-        p.beginShape(p.LINES);
+        this.configureLighting();
 
-        for (let i = 0; i <= ROWS; i++) {
-            for (let j = 0; j <= COLS; j++) {
-                let vertex = points[i][j];
+        p.beginShape(p.TRIANGLES);
 
-                if (j < COLS) {
-                    let r = points[i][j + 1];
-
-                    p.vertex(vertex.x, vertex.y, vertex.z);
-                    p.vertex(r.x, r.y, r.z);
-                }
-
-                if (i < ROWS) {
-                    let below = points[i + 1][j];
-
-                    p.vertex(vertex.x, vertex.y, vertex.z);
-                    p.vertex(below.x, below.y, below.z);
-                }
+        for (const triangle of triangles) {
+            // Skip triangles covering the mouth cavity.
+            if (triangle.every(index => this.innerMouth.has(index))) {
+                continue;
             }
+
+            const a = points[triangle[0]];
+            const b = points[triangle[1]];
+            const c = points[triangle[2]];
+
+            if (!a || !b || !c) continue;
+
+            const edge1 = p5.Vector.sub(b, a);
+            const edge2 = p5.Vector.sub(c, a);
+
+            const surfaceNormal =
+                edge1.cross(edge2).normalize();
+
+            if (surfaceNormal.z < 0) {
+
+                surfaceNormal.mult(-1);
+            }
+
+            p.normal(
+                surfaceNormal.x,
+                surfaceNormal.y,
+                surfaceNormal.z
+            );
+
+            p.vertex(a.x, a.y, a.z);
+            p.vertex(b.x, b.y, b.z);
+            p.vertex(c.x, c.y, c.z);
         }
 
         p.endShape();
-
-        // Points
-        p.stroke(175, 225, 245, 190);
-        p.strokeWeight(2);
-
-        p.beginShape(p.POINTS);
-
-        for (let i = 0; i <= ROWS; i++) {
-            for (let j = 0; j <= COLS; j++) {
-                let vertex = points[i][j];
-
-                p.vertex(vertex.x, vertex.y, vertex.z);
-            }
-        }
-
-        p.endShape();
-
-        drawMachineEyes(p, time);
-    
-}
-
-// Render the eyes and their subtle movement.
-function drawMachineEyes(p, time) {
-        const eyeY = -15;
-        const eyeZ = 80;
-        const eyeSpacing = 60;
-
-        for (const side of [-1, 1]) {
-            p.push();
-
-            p.translate(side * eyeSpacing, eyeY, eyeZ);
-
-            // Subtle eye movement
-            const lookX = p.sin(time * 0.7) * 2;
-            const lookY = p.cos(time * 0.5) * 1.5;
-
-            // Outer eye shape
-            p.noFill();
-            p.stroke(80, 175, 215, 170);
-            p.strokeWeight(1.3);
-
-            p.beginShape();
-            for (let a = 0; a <= p.TWO_PI + 0.01; a += 0.12) {
-                const x = 40 * p.cos(a);
-                const y = 28 * p.sin(a);
-                p.vertex(x, y, 0);
-            }
-            p.endShape(p.CLOSE);
-
-            // Iris rings
-            p.push();
-            p.translate(lookX, lookY, 3);
-
-            p.noFill();
-
-            for (let radius of [18, 10]) {
-                p.stroke(110, 215, 245, 180);
-                p.strokeWeight(1);
-
-                p.beginShape();
-                for (let a = 0; a <= p.TWO_PI + 0.01; a += 0.2) {
-                    p.vertex(
-                        radius * p.cos(a),
-                        radius * p.sin(a),
-                        0
-                    );
-                }
-                p.endShape(p.CLOSE);
-            }
-
-            // Dark pupil
-            p.noStroke();
-            p.fill(5, 15, 25);
-            p.ellipse(0, 0, 7, 7);
-
-            // Central glowing p.point
-            p.stroke(220, 245, 255);
-            p.strokeWeight(3);
-            p.point(0, 0, 5);
-
-            p.pop();
-            p.pop();
-        }
-    
+    }
 }

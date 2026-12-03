@@ -1,10 +1,35 @@
 /* ==========================================
+   INFORMATION EVIDENCE CONTAINER
+   ========================================== */
+
+#information-evidence {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    flex-direction: column;
+
+    gap: 10px;
+    padding: 12px;
+
+    overflow: auto;
+
+    background: #080b10;
+    color: #ffffff;
+}
+
+/* ==========================================
    VERIFIED FACT SUMMARY
    ========================================== */
 
 #information-evidence.fact-summary {
-
     display: flex;
+
     flex-direction: column;
 
     justify-content: center;
@@ -16,13 +41,10 @@
 
     text-align: center;
 
-    background: #080b10;
-
     overflow-y: auto;
 }
 
 .fact-label {
-
     color: #8fa5b5;
 
     font-family: "Courier New", monospace;
@@ -32,11 +54,11 @@
 }
 
 .fact-verdict {
-
     font-family: "Courier New", monospace;
-    font-size: clamp(16px, 1.8vw, 28px);
 
+    font-size: clamp(16px, 1.8vw, 28px);
     font-weight: bold;
+
     letter-spacing: 3px;
 
     margin: 0;
@@ -55,7 +77,6 @@
 }
 
 .fact-text {
-
     font-size: clamp(18px, 2vw, 34px);
     font-weight: 500;
 
@@ -67,7 +88,6 @@
 }
 
 .fact-source {
-
     font-size: 12px;
 
     color: #8fa5b5;
@@ -80,11 +100,10 @@
 }
 
 /* ==========================================
-   EVIDENCE NAVIGATION BUTTONS
+   EVIDENCE BUTTONS
    ========================================== */
 
 .evidence-button {
-
     padding: 14px 20px;
 
     border: 1px solid #00bda6;
@@ -109,16 +128,25 @@
 }
 
 .evidence-button:hover {
-
     background: #123b37;
 
     box-shadow: 0 0 20px #00ffc820;
 }
 
 .evidence-button:disabled {
-
     opacity: 0.4;
     cursor: default;
+}
+
+.evidence-back-button {
+    position: sticky;
+
+    top: 0;
+    z-index: 10;
+
+    align-self: flex-start;
+
+    background: #080b10;
 }
 
 /* ==========================================
@@ -126,7 +154,6 @@
    ========================================== */
 
 :root {
-
     --evidence-transition: 1800ms;
 
     --evidence-easing:
@@ -134,9 +161,7 @@
 }
 
 .canvas-row.presentation-ready {
-
     grid-template-columns:
-        minmax(0, 1fr)
         minmax(0, 1fr)
         minmax(0, 1fr);
 
@@ -157,7 +182,6 @@
 }
 
 .canvas-row.presentation-ready > div {
-
     height: 100%;
 
     min-height: 0;
@@ -167,30 +191,27 @@
     transition: opacity 1400ms ease-in-out;
 }
 
-/* Expanded layout */
+/* ==========================================
+   EXPANDED INFORMATION SCREEN
+   ========================================== */
 
 body.evidence-mode .canvas-row {
-
     grid-template-columns:
         minmax(0, 0fr)
-        minmax(0, 3fr)
-        minmax(0, 0fr);
+        minmax(0, 1fr);
 
     height: calc(100dvh - 130px);
 
     gap: 0;
 }
 
-body.evidence-mode #human-canvas-container,
-body.evidence-mode #side-canvas-container {
-
+body.evidence-mode #mirror-container {
     opacity: 0;
 
     pointer-events: none;
 }
 
 body.evidence-mode #information-container {
-
     background: #080b10;
 }
 
@@ -199,8 +220,8 @@ body.evidence-mode #information-container {
    ========================================== */
 
 body.evidence-mode #arduino-simulator {
-
     margin-top: 12px;
+
     padding: 12px;
 
     background: transparent;
@@ -210,90 +231,123 @@ body.evidence-mode #arduino-simulator {
 
 body.evidence-mode #statement-container,
 body.evidence-mode #verified-answer-container,
+body.evidence-mode #trust-input-container,
+body.evidence-mode #evaluation-display,
 body.evidence-mode .trust-control,
 body.evidence-mode .trust-labels,
 body.evidence-mode #sim-confirm,
 body.evidence-mode #sim-status {
-
     display: none !important;
 }
 
 body.evidence-mode .navigation-buttons {
-
     margin-top: 0;
 
     justify-content: center;
 }
 
 body.evidence-mode #sim-next {
-
     max-width: 280px;
 }
 
 /* ==========================================
-   EXPANDED DOCUMENTARY EVIDENCE
+   DOCUMENTARY SEQUENCE
    ========================================== */
 
-body.evidence-mode #information-evidence {
+#information-evidence.evidence-sequence {
+    padding: 0;
 
-    padding: clamp(20px, 4vw, 60px) !important;
+    overflow: hidden;
+}
+
+body.evidence-mode
+#information-evidence:not(.evidence-sequence) {
+    padding: clamp(20px, 4vw, 60px);
 
     scrollbar-width: thin;
 
     scrollbar-color: #41625e #080b10;
 }
 
-body.evidence-mode .evidence-heading {
+/* ==========================================
+   SOURCE MATERIAL
+   ========================================== */
 
+.evidence-heading {
+    margin: 0;
+
+    color: #00ffc8;
+
+    font-size: 18px;
+}
+
+.evidence-source-link {
+    display: block;
+
+    color: #00ffc8;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+
+    text-align: center;
+}
+
+.evidence-fallback {
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+
+.evidence-fallback summary {
+    color: #00ffc8;
+
+    cursor: pointer;
+}
+
+.evidence-iframe {
+    flex: 1 0 120px;
+
+    width: 100%;
+    min-height: 120px;
+
+    border: none;
+
+    background: #ffffff;
+}
+
+body.evidence-mode .evidence-heading {
     font-size: clamp(24px, 3vw, 42px);
 
     text-align: center;
 }
 
 body.evidence-mode .evidence-gallery {
-
     max-width: 1200px;
 
     margin: 20px auto;
 }
 
 body.evidence-mode .evidence-gallery img {
+    height: clamp(220px, 45vh, 500px);
 
-    height: clamp(220px, 45vh, 500px) !important;
+    max-width: 100%;
+
+    object-fit: contain;
 }
 
 body.evidence-mode .evidence-gallery figcaption {
-
-    font-size: 16px !important;
+    font-size: 16px;
 }
 
-body.evidence-mode #information-evidence section {
-
+body.evidence-mode
+#information-evidence:not(.evidence-sequence) section {
     width: 100%;
 
     max-width: 1200px;
 
     margin: 0 auto;
-}
-
-body.evidence-mode #information-evidence p {
-
-    font-size: clamp(16px, 1.5vw, 22px) !important;
-
-    line-height: 1.6;
-}
-
-.evidence-back-button {
-
-    position: sticky;
-
-    top: 0;
-
-    z-index: 10;
-
-    align-self: flex-start;
-
-    background: #080b10;
 }
 
 /* ==========================================
@@ -303,34 +357,28 @@ body.evidence-mode #information-evidence p {
 @media (max-width: 700px) {
 
     .canvas-row.presentation-ready {
-
         grid-template-columns: 1fr;
 
         height: auto;
     }
 
     .canvas-row.presentation-ready > div {
-
         height: auto;
 
         aspect-ratio: 4 / 3;
     }
 
     body.evidence-mode .canvas-row {
-
         grid-template-columns: 1fr;
 
         height: auto;
     }
 
-    body.evidence-mode #human-canvas-container,
-    body.evidence-mode #side-canvas-container {
-
+    body.evidence-mode #mirror-container {
         display: none;
     }
 
     body.evidence-mode #information-container {
-
         aspect-ratio: auto;
 
         height: calc(100dvh - 130px);

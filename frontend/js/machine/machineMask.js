@@ -1,129 +1,147 @@
+/**
+ * Machine Mirror
+ *
+ * A silver three-dimensional reflection
+ * based on the visitor's facial landmarks.
+ */
 const machineMaskSketch = (p) => {
 
-    let faceMesh = [];
-    let hud;
+    let geometry;
+    let renderer;
     let machineSpeech;
 
     let speaking = false;
-    let mouthLevel = 0;
 
-    const { FACE_W, FACE_H } = MACHINE_FACE_CONFIG;
+    // ==========================================
+    // SETUP
+    // ==========================================
 
-    let machineSupport = 74;
-    let machineRefute = 26;
+    p.setup = function() {
 
-    p.setup = function setup() {
-        p.createCanvas(640, 480, p.WEBGL);
-
-        p.ortho(
-            -p.width / 2,
-            p.width / 2,
-            -p.height / 2,
-            p.height / 2,
-            -1000,
-            1000
+        p.createCanvas(
+            640,
+            480,
+            p.WEBGL
         );
 
         p.pixelDensity(1);
         p.frameRate(30);
 
-        hud = p.createGraphics(640, 480);
-        hud.pixelDensity(1);
+        geometry = new MachineFaceGeometry(p);
 
-        faceMesh = createMachineFace(p);
+        renderer = new MachineFaceRenderer(p);
 
-        machineSpeech = new MachineSpeech((isSpeaking) => {
-            speaking = isSpeaking;
-        });
-    };
+        machineSpeech = new MachineSpeech(
+            isSpeaking => {
 
-// --------------------------------------
-// MAIN DRAW
-// --------------------------------------
-
-    p.draw = function draw() {
-        try {
-            p.background(3, 7, 14);
-
-            const time = p.frameCount * 0.2;
-
-            const target = speaking
-                ? 7 + 9 * p.abs(p.sin(time * 3))
-                : 0;
-
-            mouthLevel = p.lerp(mouthLevel, target, 0.4);
-
-            p.push();
-
-            try {
-                const layout = calculateFaceLayout();
-
-                p.translate(layout.x, layout.y, 0);
-
-                p.rotateY(p.sin(p.frameCount * 0.005) * 0.20);
-                p.rotateX(-0.04);
-
-                p.scale(layout.scale);
-
-                drawMachineFace(p, faceMesh, mouthLevel, time);
-
-            } finally {
-                p.pop();
+                speaking = isSpeaking;
             }
+        );
+    };
 
-            drawMachineHUD(p, hud, machineSupport, machineRefute);
+    // ==========================================
+    // DRAW
+    // ==========================================
 
-        } catch (error) {
-            console.error("MACHINE MASK ERROR:", error);
-            p.noLoop();
+    p.draw = function() {
+
+        p.background(8, 11, 16);
+
+        const tracker = window.faceTracker;
+
+        if (!tracker?.isReady()) return;
+
+        const keypoints = tracker.getKeypoints();
+
+        const triangles = tracker.getTriangles();
+
+        // Update the face when landmarks are available.
+        if (keypoints.length > 0) {
+
+            geometry.update(
+                keypoints,
+                triangles
+            );
         }
+
+        // Preserve the last face temporarily
+        // when tracking is interrupted.
+        if (!geometry.hasGeometry()) return;
+
+        const time = p.millis() / 1000;
+
+        geometry.animateMouth(
+            speaking,
+            time
+        );
+
+        renderer.render(
+            geometry.getPoints(),
+            geometry.getTriangles()
+        );
     };
 
-    function calculateFaceLayout() {
-        const availableWidth = p.width * 0.75;
-        const availableHeight = p.height * 0.75;
+    // ==========================================
+    // SPEECH CONTROL
+    // ==========================================
 
-        const faceWidth = FACE_W * 2;
-        const faceHeight = FACE_H * 2;
+    p.speakPhase = async (
+        phase,
+        context = {}
+    ) => {
 
-        const scaleX = availableWidth / faceWidth;
-        const scaleY = availableHeight / faceHeight;
+        if (!machineSpeech) return;
 
-        return {
-            scale: Math.min(scaleX, scaleY),
-            x: 0,
-            y: 0
-        };
-    }
-
-    // Integration hook: call machineMask.setAnalysis(analysis) after ANALYZE.
-    p.setAnalysis = (analysis) => {
-        if (!analysis) return;
-        const support = Number(analysis.pSupports);
-        const refute = Number(analysis.pRefutes);
-        if (!Number.isFinite(support) || !Number.isFinite(refute)) return;
-        machineSupport = Math.round(p.constrain(support, 0, 1) * 100);
-        machineRefute = Math.round(p.constrain(refute, 0, 1) * 100);
+        await machineSpeech.speakPhase(
+            phase,
+            context
+        );
     };
 
-    p.speakPrediction = (human, machine, verifiedLabel) => {
+    p.speakPrediction = (
+        human,
+        machine,
+        verifiedLabel
+    ) => {
 
-        return machineSpeech.speakDialogue(
+        return machineSpeech?.speakDialogue(
             human,
             machine,
             verifiedLabel
         );
     };
-    // Delegate phase-specific dialogue to the speech component.
-    p.speakPhase = async (phase, context = {}) => {
-        if (!machineSpeech) {
-            console.warn("Machine speech is not initialized.");
-            return;
-        }
-        await machineSpeech.speakPhase(phase, context);
+
+    p.stopSpeech = () => {
+
+        machineSpeech?.stop();
     };
 
-    p.stopSpeech = () => machineSpeech?.stop();
+    // ==========================================
+    // TEMPORARY COMPATIBILITY
+    // ==========================================
+
+    /**
+     * Preserves compatibility with the current
+     * ArduinoSimulator until its refactoring.
+     */
+    p.setAnalysis = () => {
+
+        // The machine HUD is no longer displayed.
+    };
+
+    // ==========================================
+    // TESTING
+    // ==========================================
+
+    p.testSpeaking = (value) => {
+
+        speaking = Boolean(value);
+    };
+
+    p.resetGeometry = () => {
+
+        geometry?.reset();
+    };
 };
 
 window.machineMask = new p5(
