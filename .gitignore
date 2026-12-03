@@ -32,3 +32,34 @@ build/
 
 ### VS Code ###
 .vscode/
+ml/.venv/
+ml/__pycache__/
+
+# Python virtual environments
+.venv/
+.venv~/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Python tooling
+.ipynb_checkpoints/
+
+# Machine Learning datasets
+/ml/*/data/raw/
+/ml/*/data/processed/
+/ml/*/data/experiments/
+
+# Trained ML models
+/ml/*/models/*.joblib
+/ml/*/models/*.pkl
+
+# Python virtual environment
+/ml/.venv/
+
+# Python tooling and local files
+*.log
+.DS_Store

@@ -1,0 +1,138 @@
+/* ==========================================
+   TWO-SCREEN LAYOUT
+   ========================================== */
+
+.canvas-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1960px;
+
+    margin: 0 auto;
+}
+
+/* ==========================================
+   SCREEN CONTAINERS
+   ========================================== */
+
+#mirror-container,
+#information-container {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #080b10;
+}
+
+/* ==========================================
+   REFLECTION LAYERS
+   ========================================== */
+
+#human-canvas-container,
+#side-canvas-container {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 1200ms ease-in-out;
+}
+
+#human-canvas-container {
+    z-index: 1;
+}
+
+#side-canvas-container {
+    z-index: 2;
+}
+
+/* ==========================================
+   MIRROR MODES
+   ========================================== */
+
+#mirror-container[data-mode="human"]
+#human-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#mirror-container[data-mode="machine"]
+#side-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   CANVAS SIZING
+   ========================================== */
+
+#mirror-container canvas.p5Canvas {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ==========================================
+   INFORMATION VIDEO
+   ========================================== */
+
+#information-video {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #080b10;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .canvas-row {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .canvas-row {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+}

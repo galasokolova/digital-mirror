@@ -1,9 +1,13 @@
 package org.example.digitalmirror.service;
 
-import dev.langchain4j.model.openai.OpenAiChatModel;
 import org.example.digitalmirror.dto.AnalysisRequestDto;
 import org.example.digitalmirror.dto.AnalysisResponseDto;
 import org.example.digitalmirror.dto.HeadlineDto;
+import org.example.digitalmirror.dto.MlPredictionRequestDto;
+import org.example.digitalmirror.dto.MlPredictionResponseDto;
+import org.example.digitalmirror.dto.ClaimAnalysisResponseDto;
+import org.example.digitalmirror.model.ClaimRecord;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,55 +16,87 @@ import java.util.UUID;
 
 @Service
 public class AiAnalysisService {
-    private final OpenAiChatModel chatModel;
-    private final Random random = new Random();
 
-    // Headliners Mock for testing
+    private final MlInferenceService mlInferenceService;
+    private final Random random = new Random();
+    private final ClaimService claimService;
+
+    // Temporary claims for integration testing
     private final List<HeadlineDto> headlineBank = List.of(
-            new HeadlineDto(UUID.randomUUID().toString(), "Sputnik 1 Launched: Space Race Begins in Cold War Orbit", 1957, 30),
-            new HeadlineDto(UUID.randomUUID().toString(), "Moon Landing Broadcast Live Across Global Satellite Network", 1969, 15),
-            new HeadlineDto(UUID.randomUUID().toString(), "Deepfake Video Sparks International Verification Crisis", 2024, 85),
-            new HeadlineDto(UUID.randomUUID().toString(), "Autonomous Media Synthesizers Curate Epistemic Realities", 2026, 95)
+            new HeadlineDto(
+                    UUID.randomUUID().toString(),
+                    "The committee approved the proposal."
+            ),
+            new HeadlineDto(
+                    UUID.randomUUID().toString(),
+                    "The European Union imposed sanctions on Russia."
+            ),
+            new HeadlineDto(
+                    UUID.randomUUID().toString(),
+                    "The first human landed on the Moon in 1969."
+            )
     );
 
-    public AiAnalysisService(OpenAiChatModel chatModel) {
-        this.chatModel = chatModel;
-    }
-
-    public String testConnection() {
-        return chatModel.generate("Hi! Reply with one single word if connected.");
+    public AiAnalysisService(MlInferenceService mlInferenceService,
+                             ClaimService claimService) {
+        this.mlInferenceService = mlInferenceService;
+        this.claimService = claimService;
     }
 
     public HeadlineDto getRandomHeadline() {
-        return headlineBank.get(random.nextInt(headlineBank.size()));
+        return headlineBank.get(
+                random.nextInt(headlineBank.size())
+        );
     }
 
-    public AnalysisResponseDto analyzeDistortion(AnalysisRequestDto req) {
-        // Estimate rate of distortion
-        int netFake = Math.max(0, req.fakeGeneratorValue() - req.factCheckValue());
 
-        String prompt = String.format("""
-            You are the critical core of an interactive art installation called 'The Anatomy of Distortion: A Digital Mirror'.
-            Deconstruct this media headline: '%s'
-            Context Year: %d.
-            Parameters (0-1023): Logic=%d, FactCheck=%d, FakeGen=%d.
-            
-            Provide a short 1-2 sentence critique exposing ideological bias, spin, or synthetic manipulation.
-            Keep it artistic.
-            """,
-                req.headline(),
-                req.timelineYear(),
-                req.logicValue(),
-                req.factCheckValue(),
-                req.fakeGeneratorValue()
+    public ClaimAnalysisResponseDto analyzeByClaimId(String claimId) {
+
+        ClaimRecord record = claimService.findById(claimId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Unknown claim ID: " + claimId
+                        )
+                );
+
+        MlPredictionRequestDto request =
+                new MlPredictionRequestDto(
+                        record.claim(),
+                        record.evidence(),
+                        record.wikiTitle()
+                );
+
+        MlPredictionResponseDto prediction =
+                mlInferenceService.predict(request);
+
+        return new ClaimAnalysisResponseDto(
+                record.id(),
+                record.claim(),
+                prediction.prediction(),
+                prediction.p_supports(),
+                prediction.p_refutes(),
+                prediction.model_version()
         );
+    }
 
-        String aiReply = chatModel.generate(prompt);
 
-        // estimate tone for p5.js
-        String tone = netFake > 400 ? "GLITCH_RED" : (req.logicValue() > 600 ? "CLEAR" : "BLURRED");
-        double biasScore = netFake / 1023.0;
+    public AnalysisResponseDto analyzeClaim(AnalysisRequestDto request) {
 
-        return new AnalysisResponseDto(aiReply.trim(), biasScore, tone);
+        MlPredictionRequestDto mlRequest =
+                new MlPredictionRequestDto(
+                        request.claim(),
+                        request.evidence(),
+                        request.wikiTitles()
+                );
+
+        MlPredictionResponseDto prediction =
+                mlInferenceService.predict(mlRequest);
+
+        return new AnalysisResponseDto(
+                request.claimId(),
+                prediction.prediction(),
+                prediction.p_supports(),
+                prediction.p_refutes()
+        );
     }
 }

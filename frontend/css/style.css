@@ -1,28 +1,310 @@
-html, body {
+/* ==========================================
+   GLOBAL STYLES
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
 }
 
 body {
-  margin: 20px;
   background: #181818;
-  color: #fff;
-  font-family: sans-serif;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 24px;
 }
 
-canvas {
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   ARDUINO SIMULATOR
+   ========================================== */
+
+#arduino-simulator {
+  position: relative;
+
+  width: 100%;
+  max-width: 1960px;
+
+  margin: 24px auto 0;
+  padding: 24px 30px;
+
+  background: #101820;
+  color: #00ffc8;
+
+  border: 1px solid #00ffc8;
+  border-radius: 8px;
+
+  font-family: "Courier New", monospace;
+}
+
+#arduino-simulator h3 {
+  margin: 0 0 8px;
+
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#arduino-simulator p {
+  margin: 0 0 24px;
+
+  color: #8caaa5;
+  font-size: 12px;
+}
+
+/* ==========================================
+   STATEMENT
+   ========================================== */
+
+#statement-container {
+  min-height: 140px;
+
+  padding: 24px;
+  margin-bottom: 30px;
+
+  border-bottom: 1px solid #41625e;
+
+  text-align: center;
+}
+
+#statement-label {
+  margin-bottom: 20px;
+
+  color: #8caaa5;
+
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+#spoken-statement {
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(24px, 3vw, 48px);
+  font-weight: 500;
+
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   INTERACTION STATUS
+   ========================================== */
+
+#sim-phase {
+  margin-bottom: 24px;
+
+  color: #8caaa5;
+
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#sim-status {
+  margin-top: 20px;
+
+  color: #8caaa5;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TRUST INPUT
+   ========================================== */
+
+#arduino-simulator label {
   display: block;
+
+  margin-bottom: 12px;
+
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.canvas-row {
+.trust-control {
   display: flex;
+
+  align-items: center;
   gap: 20px;
-  align-items: flex-start;
+
+  width: 100%;
 }
 
-#video-canvas-container,
-#side-canvas-container {
+.trust-control input[type="range"] {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  cursor: pointer;
+
+  accent-color: #00ffc8;
+}
+
+.trust-labels {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-top: 10px;
+
+  color: #8caaa5;
+
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.trust-labels span:nth-child(2) {
+  text-align: center;
+}
+
+.trust-labels span:last-child {
+  text-align: right;
+}
+
+/* ==========================================
+   NAVIGATION BUTTONS
+   ========================================== */
+
+.navigation-buttons {
+  display: flex;
+
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.navigation-buttons button {
+  flex: 1;
+  min-width: 0;
+
+  padding: 14px 16px;
+
+  background: #142a2b;
+  color: #00ffc8;
+
+  border: 1px solid #00ffc8;
+  border-radius: 4px;
+
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+          background 0.2s,
+          color 0.2s;
+}
+
+.navigation-buttons button:hover {
+  background: #20504b;
+  color: #ffffff;
+}
+
+.navigation-buttons button:active {
+  background: #00ffc8;
+  color: #101820;
+}
+
+.navigation-buttons button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+#sim-confirm {
+  background: #006b58;
+  color: #ffffff;
+}
+
+#sim-confirm:hover {
+  background: #008c72;
+}
+
+/* ==========================================
+   DISABLED CONTROLS
+   ========================================== */
+
+#arduino-simulator button:disabled,
+#arduino-simulator input:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#arduino-simulator button:disabled:hover {
+  background: #142a2b;
+  color: #00ffc8;
+}
+
+/* ==========================================
+   VERIFIED ANSWER
+   ========================================== */
+
+/* The verified answer belongs to the information screen. */
+
+#verified-answer-container {
+  display: none !important;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+  body {
+    padding: 16px;
+  }
+
+  #arduino-simulator {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  body {
+    padding: 12px;
+  }
+
+  #arduino-simulator {
+    margin-top: 20px;
+    padding: 20px 16px;
+  }
+
+  #arduino-simulator h3 {
+    font-size: 15px;
+  }
+
+  #statement-container {
+    padding: 16px;
+    min-height: 100px;
+  }
+
+  .navigation-buttons {
+    gap: 8px;
+  }
+
+  .navigation-buttons button {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .trust-labels {
+    font-size: 10px;
+  }
 }

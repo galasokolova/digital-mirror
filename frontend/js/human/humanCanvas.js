@@ -1,0 +1,180 @@
+/**
+ * Human Mirror
+ *
+ * Displays the shared webcam reflection and applies
+ * the shattered mirror distortion after confirmation.
+ *
+ * Distortion = |Truth - Evaluation|
+ */
+
+let reflectionBuffer;
+let vignetteLayer;
+let shatteredMirror;
+
+let pendingHumanDistortion = null;
+
+// ==========================================
+// PRELOAD
+// ==========================================
+
+function preload() {
+
+  window.faceTracker.preload();
+}
+
+// ==========================================
+// SETUP
+// ==========================================
+
+function setup() {
+
+  const canvas = createCanvas(640, 480);
+
+  canvas.parent("human-canvas-container");
+
+  pixelDensity(1);
+
+  frameRate(30);
+
+  // Create a buffer for the mirrored camera image.
+  reflectionBuffer = createGraphics(
+      width,
+      height
+  );
+
+  reflectionBuffer.pixelDensity(1);
+
+  // Create the decorative vignette.
+  vignetteLayer = createVignetteLayer(
+      width,
+      height,
+      70
+  );
+
+  // Initialize the distortion effect.
+  shatteredMirror = new ShatteredMirror(
+      width,
+      height
+  );
+
+  // Initialize the shared webcam and FaceMesh.
+  window.faceTracker.initialize(
+      window,
+      width,
+      height
+  );
+
+  // Apply a distortion requested before setup completed.
+  if (pendingHumanDistortion !== null) {
+
+    shatteredMirror.setDistortion(
+        pendingHumanDistortion
+    );
+
+    pendingHumanDistortion = null;
+  }
+}
+
+// ==========================================
+// DRAW
+// ==========================================
+
+function draw() {
+
+  // Skip rendering when the human mirror is hidden.
+  const mode = window.mirrorController?.getMode();
+
+  if (mode && mode !== "human") return;
+
+  if (document.body.classList.contains("evidence-mode")) {
+    return;
+  }
+
+  background(0);
+
+  const video = window.faceTracker.getVideo();
+
+  if (!video?.elt || video.elt.readyState < 2) {
+    return;
+  }
+
+  updateReflection(video);
+
+  // Render either the intact or shattered reflection.
+  shatteredMirror.render(
+      reflectionBuffer.canvas
+  );
+
+  // Render the vignette above the reflection.
+  if (vignetteLayer) {
+
+    image(
+        vignetteLayer,
+        0,
+        0
+    );
+  }
+}
+
+// ==========================================
+// REFLECTION BUFFER
+// ==========================================
+
+function updateReflection(video) {
+
+  reflectionBuffer.background(0);
+
+  reflectionBuffer.push();
+
+  // Mirror the webcam horizontally.
+  reflectionBuffer.translate(width, 0);
+
+  reflectionBuffer.scale(-1, 1);
+
+  reflectionBuffer.image(
+      video,
+      0,
+      0,
+      width,
+      height
+  );
+
+  reflectionBuffer.pop();
+}
+
+// ==========================================
+// DISTORTION CONTROL
+// ==========================================
+
+/**
+ * Activates distortion after CONFIRM.
+ */
+window.setHumanDistortion = function(value) {
+
+  if (value == null) return;
+
+  const intensity = Number(value);
+
+  if (!Number.isFinite(intensity)) return;
+
+  if (!shatteredMirror) {
+
+    pendingHumanDistortion = intensity;
+
+    return;
+  }
+
+  shatteredMirror.setDistortion(
+      intensity
+  );
+};
+
+/**
+ * Restores the mirror for the next round.
+ */
+window.resetHumanMirror = function() {
+
+  pendingHumanDistortion = null;
+
+  shatteredMirror?.reset();
+};
