@@ -339,39 +339,54 @@ Physical hardware integration is in development.
 
 ## Running the Prototype
 
-### 1. Start the Machine Learning Service
+### Prerequisites
 
-Follow the [evidence classifier setup instructions](ml/evidence_classifier/README.md) to restore or train the E06b model and start the local FastAPI service on port 8000.
+- Java 21
+- Maven
+- Python virtual environment located in `ml/.venv`
+- Installed Python dependencies
+- Trained E06b evidence classification model
+- Webcam and microphone/speaker access as required by the installation
 
-### 2. Start the Spring Boot Application
+Follow the [evidence classifier setup instructions](ml/evidence_classifier/README.md) to prepare the Python environment and model.
 
-Java 21 is required.
+### Start the Installation
 
-From the repository root, using PowerShell:
+From the repository root:
 
 ```powershell
 cd orchestrator
-.\mvnw.cmd spring-boot:run
+mvn spring-boot:run
 ```
 
-Alternatively, using Git Bash:
+The Spring Boot orchestrator automatically:
 
-```bash
-cd orchestrator
-./mvnw spring-boot:run
+1. Checks whether the local ML service is running.
+2. Starts FastAPI using the project's Python virtual environment if necessary.
+3. Waits until the E06b model is loaded.
+4. Opens the installation in the browser.
+
+The installation is available at [http://localhost:8080/](http://localhost:8080/).
+
+Allow camera access, press **ACTIVATE**, and use the on-screen controls.
+
+Press **F11** for the fullscreen experience.
+
+### Stop the Installation
+
+Press `Ctrl+C` in the terminal.
+
+The orchestrator automatically stops the ML process it started.
+
+### Manual ML Service Startup
+
+For independent machine learning development and testing, automatic startup can be disabled in `application.properties`:
+
+```properties
+ml.autostart.enabled=false
 ```
 
-### 3. Open the Installation
-
-Open [http://localhost:8080/](http://localhost:8080/) in a browser.
-
-Allow camera access and press **ACTIVATE** to enable the interactive experience.
-
-Use the on-screen potentiometer and buttons to navigate through the installation.
-
-For the fullscreen experience, press **F11**.
-
-The current prototype uses predefined machine dialogue and browser-based speech synthesis. An external OpenAI API connection is not required in mock mode.
+The ML service can then be started manually.
 
 ## Research and Documentation
 
