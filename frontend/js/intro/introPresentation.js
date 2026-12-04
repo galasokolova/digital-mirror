@@ -55,7 +55,7 @@ class IntroPresentation {
 
         this.video.currentTime = 0;
         this.video.muted = false;
-        this.video.volume = 1;
+        this.video.volume = 0.5;
 
         const finished = new Promise(resolve => {
             this.finish = resolve;

@@ -21,6 +21,7 @@ class ArduinoSimulator {
             () => this.run(() => this.playIntroduction())
         );
         this.intro = new IntroPresentation();
+        this.music = new BackgroundMusic();
 
         this.bindEvents();
 
@@ -64,28 +65,32 @@ class ArduinoSimulator {
      * Displays the machine mask, plays its dialogue
      * and optionally restores the human reflection.
      */
+
     async speakAsMachine(
         phase,
         context = {},
         returnToHuman = true
     ) {
+        // Lower the soundtrack during speech.
+        this.music.setContext("speech");
 
-        this.mirror.showMachine();
-
-        await this.mirror.waitForTransition();
-
-        await this.dialogue.speak(
-            phase,
-            context
-        );
-
-        if (returnToHuman) {
-
-            this.mirror.showHuman();
+        try {
+            this.mirror.showMachine();
 
             await this.mirror.waitForTransition();
+
+            await this.dialogue.speak(phase, context);
+
+            if (returnToHuman) {
+                this.mirror.showHuman();
+                await this.mirror.waitForTransition();
+            }
+        } finally {
+            // Restore the soundtrack after speech.
+            this.music.setContext("normal");
         }
     }
+
 
     // ==========================================
     // INTRODUCTION
@@ -99,6 +104,10 @@ class ArduinoSimulator {
         // original mirror layout.
         this.startScreen.close();
 
+        // Unlock audio playback using the visitor's START click.
+        // The soundtrack remains silent throughout the intro.
+        this.music.prime();
+
         // Continue with the existing intro video.
         this.dialogue.stop();
 
@@ -109,6 +118,9 @@ class ArduinoSimulator {
         this.panel.setStatus("Introduction.");
 
         await this.intro.play();
+
+        // Fade in the background music after the intro or SKIP.
+        this.music.start();
 
         // Introduce the machine after the video.
         this.panel.setStatus("Listen to the mirror.");
@@ -178,17 +190,21 @@ class ArduinoSimulator {
             // Display the human reflection during playback.
             this.panel.setStatus("Watch the video.");
 
-            await this.informationVideo.loadClaim(
+            // Reduce the soundtrack while the claim video plays.
+            this.music.setContext("video");
 
-                this.flow.claim,
-
-                () => {
-
-                    this.panel.setStatus(
-                        "Press PLAY to start the video."
-                    );
-                }
-            );
+            try {
+                await this.informationVideo.loadClaim(
+                    this.flow.claim,
+                    () => {
+                        this.panel.setStatus(
+                            "Press PLAY to start the video."
+                        );
+                    }
+                );
+            } finally {
+                this.music.setContext("normal");
+            }
 
             // Move to the evaluation phase.
             this.flow.videoEnded();
