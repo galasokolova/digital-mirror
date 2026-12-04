@@ -1,0 +1,130 @@
+/* Static fullscreen opening image, independent of FaceMesh and p5. */
+body.startup-active {
+    background: #030811;
+    overflow: hidden;
+}
+
+body.startup-active .canvas-row,
+body.startup-active #arduino-simulator {
+    visibility: hidden;
+}
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: #030811;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#start-screen[hidden] {
+    display: none !important;
+}
+
+.start-background {
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/images/start-background.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    pointer-events: none;
+}
+
+/* The supplied background already has realistic broken glass. */
+#start-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        transparent 30%,
+        rgba(3, 8, 17, 0.06) 50%,
+        rgba(3, 8, 17, 0.70) 100%
+    );
+    pointer-events: none;
+}
+
+#start-screen-ui {
+    position: relative;
+    z-index: 2;
+    width: min(840px, 94vw);
+    margin-bottom: clamp(18px, 4vh, 58px);
+    padding: 18px 22px 24px;
+    text-align: center;
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 8, 17, 0.10),
+        rgba(3, 8, 17, 0.55)
+    );
+    border-radius: 6px;
+}
+
+.start-screen-eyebrow {
+    margin: 0 0 10px;
+    color: #b7c8cd;
+    font: 11px "Courier New", monospace;
+    letter-spacing: 3px;
+}
+
+.start-screen-title {
+    margin: 0;
+    font: 300 clamp(30px, 4.2vw, 66px)/1.07 Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.start-screen-subtitle {
+    margin: 12px 0 18px;
+    color: #b5c6cb;
+    font: 13px "Courier New", monospace;
+    letter-spacing: 5px;
+}
+
+.start-screen-topic {
+    margin: 0 0 20px;
+    color: #82e1d3;
+    font: 400 clamp(12px, 1.4vw, 17px) "Courier New", monospace;
+    letter-spacing: clamp(1px, 0.25vw, 3px);
+}
+
+#start-experience {
+    width: min(430px, 100%);
+    padding: 20px 24px;
+    border: 1px solid #78d7c7;
+    border-radius: 4px;
+    background: rgba(15, 75, 70, 0.92);
+    color: #d7fff4;
+    font: bold clamp(16px, 2vw, 22px) "Courier New", monospace;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 26px rgba(0, 255, 200, 0.12);
+    transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+#start-experience:hover {
+    background: rgba(25, 110, 102, 0.96);
+    box-shadow: 0 0 32px rgba(0, 255, 200, 0.25);
+}
+
+#start-experience:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+#start-experience:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (max-width: 700px) {
+    .start-background { background-position: center top; }
+    #start-screen-ui { padding: 14px; margin-bottom: 12px; }
+    .start-screen-subtitle { letter-spacing: 2px; }
+    .start-screen-topic { line-height: 1.5; }
+}

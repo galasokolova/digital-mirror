@@ -1,3 +1,4 @@
+
 /* ==========================================
    TWO-SCREEN LAYOUT
    ========================================== */
@@ -36,6 +37,17 @@
     isolation: isolate;
 
     background: #080b10;
+
+    /* Matching frames */
+    outline: 2px solid #41625e;
+    outline-offset: -2px;
+
+    border-radius: 6px;
+
+    /* Subtle atmospheric glow */
+    box-shadow:
+            0 0 12px rgba(0, 255, 200, 0.12),
+            inset 0 0 12px rgba(0, 255, 200, 0.06);
 }
 
 /* ==========================================
@@ -59,9 +71,17 @@
     transition: opacity 1200ms ease-in-out;
 }
 
+/* ==========================================
+   HUMAN MIRROR
+   ========================================== */
+
 #human-canvas-container {
     z-index: 1;
 }
+
+/* ==========================================
+   MACHINE MIRROR
+   ========================================== */
 
 #side-canvas-container {
     z-index: 2;
@@ -71,11 +91,15 @@
    MIRROR MODES
    ========================================== */
 
+/* Show the visitor's reflection */
+
 #mirror-container[data-mode="human"]
 #human-canvas-container {
     opacity: 1;
     pointer-events: auto;
 }
+
+/* Show the metallic machine mask */
 
 #mirror-container[data-mode="machine"]
 #side-canvas-container {
@@ -127,6 +151,10 @@
         gap: 12px;
     }
 }
+
+/* ==========================================
+   MOBILE LAYOUT
+   ========================================== */
 
 @media (max-width: 700px) {
 

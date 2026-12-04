@@ -8,27 +8,19 @@ class ArduinoSimulator {
     constructor(flow) {
 
         this.flow = flow;
-
         this.busy = false;
-
         this.introCompleted = false;
-
         this.panel = new ControlPanel(flow);
-
-        this.evaluationDisplay =
-            new EvaluationDisplay(this.panel.panel);
-
+        this.evaluationDisplay = new EvaluationDisplay(this.panel.panel);
         this.mirror = window.mirrorController;
-
-        this.informationVideo =
-            new InformationVideo();
-
-        this.evidencePresentation =
-            new EvidencePresentation();
-
+        this.informationVideo = new InformationVideo();
+        this.evidencePresentation = new EvidencePresentation();
         this.effects = new RoundEffects();
-
         this.dialogue = new MachineDialogue(flow);
+        this.startScreen = new StartScreen(
+            () => this.run(() => this.playIntroduction())
+        );
+        this.intro = new IntroPresentation();
 
         this.bindEvents();
 
@@ -103,10 +95,22 @@ class ArduinoSimulator {
 
         if (this.introCompleted) return;
 
+        // Close the start screen and restore the
+        // original mirror layout.
+        this.startScreen.close();
+
+        // Continue with the existing intro video.
+        this.dialogue.stop();
+
         this.informationVideo.reset();
 
         this.informationVideo.statement.textContent = "";
 
+        this.panel.setStatus("Introduction.");
+
+        await this.intro.play();
+
+        // Introduce the machine after the video.
         this.panel.setStatus("Listen to the mirror.");
 
         await this.speakAsMachine(
@@ -193,7 +197,7 @@ class ArduinoSimulator {
 
             this.updateUI();
 
-            // Ask the question immediately after playback.
+            // Ask immediately after playback.
             this.panel.setStatus("Listen to the mirror.");
 
             await this.speakAsMachine(

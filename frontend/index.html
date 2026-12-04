@@ -11,18 +11,14 @@
   <title>Digital Mirror</title>
 
   <!-- Stylesheets -->
-
   <link rel="stylesheet" href="css/style.css">
-
   <link rel="stylesheet" href="css/mirror.css">
-
   <link rel="stylesheet" href="css/evidencePresentation.css">
-
   <link rel="stylesheet" href="css/evidenceAnimation.css">
-
   <link rel="stylesheet" href="css/evaluationDisplay.css">
-
   <link rel="stylesheet" href="css/installationLayout.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/startScreen.css">
 
   <!-- External libraries -->
 
@@ -33,6 +29,35 @@
 </head>
 
 <body>
+
+<!-- Fullscreen introduction -->
+
+<div id="intro-overlay" hidden>
+
+  <video
+          id="intro-video"
+          src="assets/video/final_video_fade.mp4"
+          preload="metadata"
+          playsinline
+  ></video>
+
+  <button
+          id="intro-skip"
+          type="button"
+          aria-label="Skip introduction"
+  >
+    SKIP →
+  </button>
+
+  <button
+          id="intro-play"
+          type="button"
+          hidden
+  >
+    PLAY INTRO
+  </button>
+
+</div>
 
 <div class="canvas-row">
 
@@ -81,15 +106,12 @@
 <script src="js/information/informationVideo.js"></script>
 
 <!-- Shared face tracking -->
-
 <script src="js/mirror/faceTracker.js"></script>
 
 <!-- Unified mirror controller -->
-
 <script src="js/mirror/mirrorController.js"></script>
 
 <!-- Shattered mirror engine -->
-
 <script src="js/human/shatter/delaunay.js"></script>
 <script src="js/human/shatter/shard.js"></script>
 <script src="js/human/shatter/shardGenerator.js"></script>
@@ -97,12 +119,10 @@
 <script src="js/human/shatter/shatteredMirror.js"></script>
 
 <!-- Human Mirror -->
-
 <script src="js/human/generativeUtils.js"></script>
 <script src="js/human/humanCanvas.js"></script>
 
 <!-- Machine Mirror -->
-
 <script src="js/machine/machineSpeech.js"></script>
 <script src="js/machine/machineFaceGeometry.js"></script>
 <script src="js/machine/machineFaceRenderer.js"></script>
@@ -110,13 +130,15 @@
 <script src="js/machine/machineDialogue.js"></script>
 
 <!-- Arduino components -->
-
 <script src="js/common/controlPanel.js"></script>
 <script src="js/common/roundEffects.js"></script>
 <script src="js/common/evaluationDisplay.js"></script>
 
-<!-- Main application controller -->
+<!-- Intro components -->
+<script src="js/intro/introPresentation.js"></script>
+<script src="js/intro/startScreen.js"></script>
 
+<!-- Main application controller: load once, after its dependencies -->
 <script src="js/common/arduinoSimulator.js"></script>
 
 </body>
