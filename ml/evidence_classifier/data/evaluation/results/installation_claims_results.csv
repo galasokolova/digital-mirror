@@ -1,0 +1,13 @@
+id,claim,verified_label,predicted_label,p_supports,correct
+crimea-001,Russian troops did not participate in the seizure of Crimea in 2014.,REFUTES,REFUTES,0.0403,True
+fact-002,Mercury is the hottest planet in the Solar System.,REFUTES,SUPPORTS,0.7103,False
+fact-003,Mars has two natural moons.,SUPPORTS,SUPPORTS,0.954,True
+fact-004,Mars has three natural moons.,REFUTES,SUPPORTS,0.7973,False
+fact-005,Jupiter is the largest planet in the Solar System.,SUPPORTS,SUPPORTS,0.7471,True
+fact-006,Saturn is the largest planet in the Solar System.,REFUTES,SUPPORTS,0.6649,False
+fact-007,The Pacific Ocean is the largest ocean basin on Earth.,SUPPORTS,SUPPORTS,0.5341,True
+fact-008,The Atlantic Ocean is the largest ocean basin on Earth.,REFUTES,SUPPORTS,0.7237,False
+fact-009,Tim Berners-Lee invented the World Wide Web at CERN in 1989.,SUPPORTS,SUPPORTS,0.9428,True
+fact-010,Tim Berners-Lee invented the World Wide Web at CERN in 1999.,REFUTES,REFUTES,0.4356,True
+fact-011,CERN released the World Wide Web software into the public domain in 1993.,SUPPORTS,SUPPORTS,0.9266,True
+fact-012,CERN never released the World Wide Web software into the public domain.,REFUTES,REFUTES,0.2808,True
