@@ -1,19 +1,91 @@
-
 import json
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter
 
-from evaluate_diagnostic_v2 import (
-    predict,
-    evaluate,
-    print_summary,
-    save_csv,
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
 )
+
+import evaluate_diagnostic_v2 as evaluator
 
 ROOT = Path(__file__).resolve().parents[4]
 DATA_DIR = ROOT / "ml/evidence_classifier/data/evaluation"
 
-V3_DATASET = DATA_DIR / "datasets" / "diagnostic_claims_v3.json"
+V3_DATASET = (
+    DATA_DIR / "datasets" / "diagnostic_claims_v3.json"
+)
+
+OUTPUT = (
+    DATA_DIR / "results" / "diagnostic_results_v3_corrected.csv"
+)
+
+LABELS = ["SUPPORTS", "REFUTES"]
+
+
+def print_classification_metrics(results):
+    y_true = [item["verifiedLabel"] for item in results]
+    y_pred = [item["prediction"] for item in results]
+
+    true_counts = Counter(y_true)
+    pred_counts = Counter(y_pred)
+
+    accuracy = accuracy_score(y_true, y_pred)
+    baseline = max(true_counts.values()) / len(y_true)
+
+    print("\n=== CLASS DISTRIBUTION ===")
+
+    for label in LABELS:
+        print(
+            f"{label:<8} "
+            f"Actual: {true_counts[label]:>3} "
+            f"({true_counts[label] / len(y_true):.1%}) | "
+            f"Predicted: {pred_counts[label]:>3} "
+            f"({pred_counts[label] / len(y_pred):.1%})"
+        )
+
+    print("\n=== CLASSIFICATION REPORT ===")
+
+    print(classification_report(
+        y_true,
+        y_pred,
+        labels=LABELS,
+        digits=4,
+        zero_division=0,
+    ))
+
+    print("\n=== CONFUSION MATRIX ===")
+    print("Label order:", LABELS)
+    print("Rows: actual labels")
+    print("Columns: predicted labels")
+
+    print(confusion_matrix(
+        y_true,
+        y_pred,
+        labels=LABELS,
+    ))
+
+    print("\n=== OVERALL METRICS ===")
+    print(f"Accuracy:          {accuracy:.4f}")
+    print(f"Majority baseline: {baseline:.4f}")
+
+    print(
+        f"Balanced accuracy: "
+        f"{balanced_accuracy_score(y_true, y_pred):.4f}"
+    )
+
+    print(
+        f"Macro F1-score:    "
+        f"{f1_score(y_true, y_pred, labels=LABELS, average='macro'):.4f}"
+    )
+
+    print(
+        f"Baseline improvement: "
+        f"{(accuracy - baseline) * 100:.2f} percentage points"
+    )
 
 
 def main():
@@ -24,41 +96,14 @@ def main():
     print(f"Claims: {len(dataset)}")
     print(f"Pairs: {len(dataset) // 2}\n")
 
-    results = evaluate(dataset)
+    results = evaluator.evaluate(dataset)
 
-    print_summary(results)
+    evaluator.print_summary(results)
+    print_classification_metrics(results)
 
-    # Save V3 results without overwriting V2.
-    import evaluate_diagnostic_v2 as evaluator
-    evaluator.OUTPUT = (
-        DATA_DIR / "results" / "diagnostic_results_v3.csv"
-    )
+    # Preserve the original V3 results.
+    evaluator.OUTPUT = OUTPUT
     evaluator.save_csv(results)
-
-    print("\n=== CLASS ACCURACY ===")
-
-    for label in ("SUPPORTS", "REFUTES"):
-        items = [
-            item for item in results
-            if item["verifiedLabel"] == label
-        ]
-
-        correct = sum(item["correct"] for item in items)
-
-        print(
-            f"{label}: {correct}/{len(items)} "
-            f"= {correct / len(items):.1%}"
-        )
-
-    print("\n=== V2 VS V3 ===")
-    print("V2 accuracy: 46/60 = 76.7%")
-
-    correct = sum(item["correct"] for item in results)
-
-    print(
-        f"V3 accuracy: {correct}/{len(results)} "
-        f"= {correct / len(results):.1%}"
-    )
 
 
 if __name__ == "__main__":

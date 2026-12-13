@@ -22,7 +22,7 @@ def predict(item):
     payload = {
         "claim": item["claim"],
         "evidence": item["evidence"],
-        "wikiTitle": item.get("wikiTitle"),
+        "wiki_title": item.get("wikiTitle") or "",
     }
 
     request = urllib.request.Request(
