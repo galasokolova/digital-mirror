@@ -1,0 +1,11 @@
+id,category,claim,supportingPrediction,refutingPrediction,pSupportsWithSupportingEvidence,pSupportsWithRefutingEvidence,probabilityGap,correctDirection,bothCorrect,predictionFlip,reverseFlip
+cf-001,negation,The committee approved the proposal.,SUPPORTS,SUPPORTS,0.9141,0.7307,0.1834,True,False,False,False
+cf-002,negation,The laboratory remained open on Monday.,SUPPORTS,SUPPORTS,0.9566,0.8981,0.0585,True,False,False,False
+cf-003,number,The research team collected 120 samples.,SUPPORTS,REFUTES,0.9613,0.4469,0.5144,True,True,True,False
+cf-004,number,The building contains six elevators.,SUPPORTS,SUPPORTS,0.9593,0.9406,0.0187,True,False,False,False
+cf-005,date,The museum opened in 1998.,SUPPORTS,REFUTES,0.8616,0.1662,0.6954,True,True,True,False
+cf-006,date,The agreement was signed on 12 May.,SUPPORTS,REFUTES,0.8594,0.1571,0.7023,True,True,True,False
+cf-007,entity,Anna was the sole winner of the competition.,SUPPORTS,SUPPORTS,0.9532,0.9013,0.0519,True,False,False,False
+cf-008,entity,The conference took place in Lisbon.,SUPPORTS,SUPPORTS,0.9036,0.8748,0.0288,True,False,False,False
+cf-009,semantic,The company accepted the application.,SUPPORTS,SUPPORTS,0.9461,0.9408,0.0053,True,False,False,False
+cf-010,semantic,The temperature increased during the experiment.,SUPPORTS,SUPPORTS,0.8036,0.8081,-0.0045,False,False,False,False

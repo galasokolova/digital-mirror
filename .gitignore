@@ -57,6 +57,12 @@ __pycache__/
 /ml/*/models/*.joblib
 /ml/*/models/*.pkl
 
+
+/ml/*/models/*.joblib
+
+# Include the trained E06b model required by the installation
+!/ml/evidence_classifier/models/fever_relationship_logreg.joblib
+
 # Python virtual environment
 /ml/.venv/
 
