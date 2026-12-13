@@ -1,0 +1,21 @@
+id,category,claim,evidence,expectedLabel,prediction,pSupports,pRefutes,confidence,correct
+cf-001,negation,The committee approved the proposal.,The committee approved the proposal.,SUPPORTS,SUPPORTS,0.9141,0.0859,0.9141,True
+cf-001,negation,The committee approved the proposal.,The committee did not approve the proposal.,REFUTES,SUPPORTS,0.7307,0.2693,0.7307,False
+cf-002,negation,The laboratory remained open on Monday.,The laboratory remained open on Monday.,SUPPORTS,SUPPORTS,0.9566,0.0434,0.9566,True
+cf-002,negation,The laboratory remained open on Monday.,The laboratory did not remain open on Monday.,REFUTES,SUPPORTS,0.8981,0.1019,0.8981,False
+cf-003,number,The research team collected 120 samples.,The research team collected exactly 120 samples.,SUPPORTS,SUPPORTS,0.9613,0.0387,0.9613,True
+cf-003,number,The research team collected 120 samples.,The research team collected exactly 80 samples.,REFUTES,REFUTES,0.4469,0.5531,0.5531,True
+cf-004,number,The building contains six elevators.,The building contains exactly six elevators.,SUPPORTS,SUPPORTS,0.9593,0.0407,0.9593,True
+cf-004,number,The building contains six elevators.,The building contains exactly four elevators.,REFUTES,SUPPORTS,0.9406,0.0594,0.9406,False
+cf-005,date,The museum opened in 1998.,The museum first opened in 1998.,SUPPORTS,SUPPORTS,0.8616,0.1384,0.8616,True
+cf-005,date,The museum opened in 1998.,The museum first opened in 2005.,REFUTES,REFUTES,0.1662,0.8338,0.8338,True
+cf-006,date,The agreement was signed on 12 May.,The agreement was signed on 12 May.,SUPPORTS,SUPPORTS,0.8594,0.1406,0.8594,True
+cf-006,date,The agreement was signed on 12 May.,The agreement was signed on 18 May.,REFUTES,REFUTES,0.1571,0.8429,0.8429,True
+cf-007,entity,Anna was the sole winner of the competition.,Anna was the sole winner of the competition.,SUPPORTS,SUPPORTS,0.9532,0.0468,0.9532,True
+cf-007,entity,Anna was the sole winner of the competition.,Maria was the sole winner of the competition.,REFUTES,SUPPORTS,0.9013,0.0987,0.9013,False
+cf-008,entity,The conference took place in Lisbon.,The conference took place exclusively in Lisbon.,SUPPORTS,SUPPORTS,0.9036,0.0964,0.9036,True
+cf-008,entity,The conference took place in Lisbon.,The conference took place exclusively in Madrid.,REFUTES,SUPPORTS,0.8748,0.1252,0.8748,False
+cf-009,semantic,The company accepted the application.,The company granted approval to the application.,SUPPORTS,SUPPORTS,0.9461,0.0539,0.9461,True
+cf-009,semantic,The company accepted the application.,The company rejected the application.,REFUTES,SUPPORTS,0.9408,0.0592,0.9408,False
+cf-010,semantic,The temperature increased during the experiment.,The temperature rose during the experiment.,SUPPORTS,SUPPORTS,0.8036,0.1964,0.8036,True
+cf-010,semantic,The temperature increased during the experiment.,The temperature fell during the experiment.,REFUTES,SUPPORTS,0.8081,0.1919,0.8081,False

@@ -1,0 +1,72 @@
+[
+    {
+        "id": "cf-001",
+        "category": "negation",
+        "claim": "The committee approved the proposal.",
+        "supportingEvidence": "The committee approved the proposal.",
+        "refutingEvidence": "The committee did not approve the proposal."
+    },
+    {
+        "id": "cf-002",
+        "category": "negation",
+        "claim": "The laboratory remained open on Monday.",
+        "supportingEvidence": "The laboratory remained open on Monday.",
+        "refutingEvidence": "The laboratory did not remain open on Monday."
+    },
+    {
+        "id": "cf-003",
+        "category": "number",
+        "claim": "The research team collected 120 samples.",
+        "supportingEvidence": "The research team collected exactly 120 samples.",
+        "refutingEvidence": "The research team collected exactly 80 samples."
+    },
+    {
+        "id": "cf-004",
+        "category": "number",
+        "claim": "The building contains six elevators.",
+        "supportingEvidence": "The building contains exactly six elevators.",
+        "refutingEvidence": "The building contains exactly four elevators."
+    },
+    {
+        "id": "cf-005",
+        "category": "date",
+        "claim": "The museum opened in 1998.",
+        "supportingEvidence": "The museum first opened in 1998.",
+        "refutingEvidence": "The museum first opened in 2005."
+    },
+    {
+        "id": "cf-006",
+        "category": "date",
+        "claim": "The agreement was signed on 12 May.",
+        "supportingEvidence": "The agreement was signed on 12 May.",
+        "refutingEvidence": "The agreement was signed on 18 May."
+    },
+    {
+        "id": "cf-007",
+        "category": "entity",
+        "claim": "Anna was the sole winner of the competition.",
+        "supportingEvidence": "Anna was the sole winner of the competition.",
+        "refutingEvidence": "Maria was the sole winner of the competition."
+    },
+    {
+        "id": "cf-008",
+        "category": "entity",
+        "claim": "The conference took place in Lisbon.",
+        "supportingEvidence": "The conference took place exclusively in Lisbon.",
+        "refutingEvidence": "The conference took place exclusively in Madrid."
+    },
+    {
+        "id": "cf-009",
+        "category": "semantic",
+        "claim": "The company accepted the application.",
+        "supportingEvidence": "The company granted approval to the application.",
+        "refutingEvidence": "The company rejected the application."
+    },
+    {
+        "id": "cf-010",
+        "category": "semantic",
+        "claim": "The temperature increased during the experiment.",
+        "supportingEvidence": "The temperature rose during the experiment.",
+        "refutingEvidence": "The temperature fell during the experiment."
+    }
+]
