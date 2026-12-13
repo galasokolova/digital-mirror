@@ -26,7 +26,7 @@ Physical Arduino hardware is not required for the simulated prototype.
 ## 2. Clone the Repository
 
 ```bash
-git clone --branch experiment/installation-model-evaluation https://github.com/galasokolova/digital-mirror.git
+git clone https://github.com/galasokolova/digital-mirror.git
 cd digital-mirror
 ```
 
