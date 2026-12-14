@@ -11,6 +11,7 @@ let reflectionBuffer;
 let vignetteLayer;
 let shatteredMirror;
 let faceFraming;
+let edgeFeatherLayer;
 
 let pendingHumanDistortion = null;
 
@@ -51,8 +52,14 @@ function setup() {
   // Create the decorative vignette.
   vignetteLayer = createVignetteLayer(
       width,
+      height
+  );
+
+  // Create the webcam edge feathering layer.
+  edgeFeatherLayer = createEdgeFeatherLayer(
+      width,
       height,
-      70
+      80
   );
 
   // Initialize the distortion effect.
@@ -95,7 +102,7 @@ function draw() {
     return;
   }
 
-  background(0);
+  background(8, 11, 16);
 
   const video = window.faceTracker.getVideo();
 
@@ -128,7 +135,7 @@ function draw() {
 
 function updateReflection(video) {
 
-  reflectionBuffer.background(0);
+  reflectionBuffer.background(8, 11, 16);
 
   const keypoints = window.faceTracker.getKeypoints();
 
@@ -156,6 +163,15 @@ function updateReflection(video) {
 
   reflectionBuffer.image(
       video,
+      0,
+      0,
+      width,
+      height
+  );
+
+  // Blend the webcam edges into the background.
+  reflectionBuffer.image(
+      edgeFeatherLayer,
       0,
       0,
       width,

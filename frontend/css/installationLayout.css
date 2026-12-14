@@ -437,11 +437,7 @@ body.evidence-mode #arduino-simulator {
 
     padding: 48px 24px 24px;
 
-    background: linear-gradient(
-            to bottom,
-            transparent,
-            rgba(0, 0, 0, 0.85)
-    );
+    background: transparent;
 
     opacity: 0;
 
@@ -496,6 +492,8 @@ body.evidence-mode #arduino-simulator {
 
 #mirror-overlay #sim-pot {
     width: 100%;
+
+    accent-color: #b8c5d0;
 }
 
 #mirror-overlay .trust-labels {
