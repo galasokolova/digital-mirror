@@ -57,7 +57,8 @@ body {
 
 /* Preserve the original canvas proportions. */
 
-#mirror-container canvas.p5Canvas {
+#mirror-container canvas.p5Canvas,
+#information-container canvas.p5Canvas {
     object-fit: contain;
 }
 

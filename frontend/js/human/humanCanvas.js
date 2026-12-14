@@ -96,7 +96,11 @@ function draw() {
   // Skip rendering when the human mirror is hidden.
   const mode = window.mirrorController?.getMode();
 
-  if (mode && mode !== "human") return;
+  if (
+      mode &&
+      mode !== "human" &&
+      mode !== "dual"
+  ) return;
 
   if (document.body.classList.contains("evidence-mode")) {
     return;

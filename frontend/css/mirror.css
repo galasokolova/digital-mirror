@@ -108,10 +108,31 @@
 }
 
 /* ==========================================
+   DUAL REFLECTION MODE
+   ========================================== */
+
+/* Human reflection on the left screen. */
+
+#mirror-container[data-mode="dual"]
+#human-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Machine reflection on the right screen. */
+
+#information-container[data-mode="dual"]
+#side-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================
    CANVAS SIZING
    ========================================== */
 
-#mirror-container canvas.p5Canvas {
+#mirror-container canvas.p5Canvas,
+#information-container canvas.p5Canvas {
     position: absolute;
 
     inset: 0;

@@ -48,7 +48,11 @@ const machineMaskSketch = (p) => {
         // Skip rendering when the machine mirror is hidden.
         const mode = window.mirrorController?.getMode();
 
-        if (mode && mode !== "machine") return;
+        if (
+            mode &&
+            mode !== "machine" &&
+            mode !== "dual"
+        ) return;
 
         p.background(8, 11, 16);
 

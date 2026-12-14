@@ -214,6 +214,12 @@ class ArduinoSimulator {
                 this.music.setContext("normal");
             }
 
+            // Hide the completed claim video.
+            this.informationVideo.reset();
+
+            // Display both reflections.
+            this.mirror.showDual();
+
             // Enable the human evaluation.
             this.flow.videoEnded();
 
@@ -262,12 +268,12 @@ class ArduinoSimulator {
             await pending;
         }
 
-        // Keep the human reflection visible.
+        // Preserve both reflections during evaluation.
         this.dialogue.stop();
 
         this.evaluationDisplay.hide();
 
-        this.mirror.showHuman();
+        this.mirror.showDual();
 
         await this.mirror.waitForTransition();
 
