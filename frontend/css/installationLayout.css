@@ -605,49 +605,48 @@ body.startup-active #shared-statement-container {
 }
 
 /* ==========================================
-   HUMAN RESULT OVERLAY
+   SHARED MIRROR RESULT DISPLAY
    ========================================== */
 
-#human-result {
+.mirror-result {
     width: 100%;
     max-width: 420px;
 
     text-align: center;
 
-    animation: human-result-appear 800ms ease both;
+    animation: mirror-result-appear 800ms ease both;
 }
 
-.human-result-heading {
+.mirror-result[hidden] {
+    display: none;
+}
+
+.mirror-result-heading {
     margin-bottom: 12px;
 
     color: #cccccc;
 
     font-size: 11px;
-
     letter-spacing: 3px;
 }
 
-.human-result-grid {
+.mirror-result-grid {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 
     gap: 24px;
 }
 
-.human-result-item {
+.mirror-result-item {
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
 
     gap: 4px;
 }
 
-.human-result-item output {
+.mirror-result-item output {
     font-size: clamp(32px, 4vw, 56px);
-
     font-weight: 300;
 
     color: #eeeeee;
@@ -655,15 +654,15 @@ body.startup-active #shared-statement-container {
     font-variant-numeric: tabular-nums;
 }
 
-.human-result-item span {
+.mirror-result-item span {
     font-size: 10px;
-
     letter-spacing: 2px;
 
     color: #cccccc;
 }
 
-@keyframes human-result-appear {
+@keyframes mirror-result-appear {
+
     from {
         opacity: 0;
         transform: translateY(10px);
@@ -672,6 +671,63 @@ body.startup-active #shared-statement-container {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MACHINE RESULT OVERLAY
+   ========================================== */
+
+#machine-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 48px 24px 24px;
+
+    box-sizing: border-box;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 600ms ease;
+}
+
+#machine-overlay.is-visible {
+    opacity: 1;
+}
+
+/* Reserve space for the human navigation button. */
+
+#machine-overlay::after {
+    content: "";
+
+    display: block;
+
+    height: 54px;
+}
+
+body.evidence-mode #machine-overlay,
+body.startup-active #machine-overlay {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mirror-result {
+        animation: none;
+    }
+
+    #machine-overlay {
+        transition: none;
     }
 }
 

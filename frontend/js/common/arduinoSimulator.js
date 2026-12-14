@@ -169,7 +169,7 @@ class ArduinoSimulator {
 
         this.evaluationDisplay.hide();
 
-        this.panel.hideHumanResult();
+        this.panel.hideResults();
 
         this.effects.reset();
 
@@ -314,8 +314,8 @@ class ArduinoSimulator {
         // Display the supporting evidence.
         this.showVerifiedFact(reveal);
 
-        // Display the human result after the distortion.
-        this.panel.showHumanResult(
+        // Display the results after the distortion.
+        this.panel.showResults(
             this.flow.confirmation
         );
 

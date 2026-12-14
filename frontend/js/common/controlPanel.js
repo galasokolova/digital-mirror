@@ -186,36 +186,30 @@ class ControlPanel {
             .remove();
 
         // Create the human result display.
-        this.humanResult = document.createElement("div");
-
-        this.humanResult.id = "human-result";
-
-        this.humanResult.hidden = true;
-
-        this.humanResult.innerHTML = `
-            <div class="human-result-heading">
-                YOUR RESULT
-            </div>
-        
-            <div class="human-result-grid">
-        
-                <div class="human-result-item">
-                    <output id="result-trust">0%</output>
-                    <span>TRUST</span>
-                </div>
-        
-                <div class="human-result-item">
-                    <output id="result-distortion">0%</output>
-                    <span>DISTORTION</span>
-                </div>
-        
-            </div>
-        `;
+        this.humanResult = new MirrorResultDisplay(
+            this.overlay,
+            "YOUR RESULT"
+        );
 
         // Place the result above the navigation buttons.
         this.overlay.insertBefore(
-            this.humanResult,
+            this.humanResult.element,
             this.overlay.querySelector(".navigation-buttons")
+        );
+
+        // Create an independent machine interface layer.
+        this.machineOverlay = document.createElement("div");
+
+        this.machineOverlay.id = "machine-overlay";
+
+        document.getElementById("information-container")
+            .appendChild(this.machineOverlay);
+
+        // Create the machine result display.
+        this.machineResult = new MirrorResultDisplay(
+            this.machineOverlay,
+            "MACHINE RESULT",
+            "P(SUPPORTS)"
         );
     }
 
@@ -272,43 +266,30 @@ class ControlPanel {
 
         this.status.textContent = message;
     }
+    /**
+     * Displays both reflection results.
+     */
+    showResults(result) {
 
-    showHumanResult(result) {
-
-        const trust = Math.round(
-            result.humanScore * 100
+        this.humanResult.show(
+            result.humanScore,
+            result.humanDistortion
         );
 
-        const distortion = Math.round(
-            result.humanDistortion * 100
+        this.machineResult.show(
+            result.machineScore,
+            result.machineDistortion
         );
-
-        this.humanResult.querySelector(
-            "#result-trust"
-        ).textContent = `${trust}%`;
-
-        const distortionOutput =
-            this.humanResult.querySelector(
-                "#result-distortion"
-            );
-
-        distortionOutput.textContent =
-            `${distortion}%`;
-
-        // Gradually change the color from green to red.
-        const hue = 120 * (
-            1 - result.humanDistortion
-        );
-
-        distortionOutput.style.color =
-            `hsl(${hue}, 75%, 65%)`;
-
-        this.humanResult.hidden = false;
     }
 
-    hideHumanResult() {
+    /**
+     * Hides both reflection results.
+     */
+    hideResults() {
 
-        this.humanResult.hidden = true;
+        this.humanResult.hide();
+
+        this.machineResult.hide();
     }
 
     // ==========================================
@@ -411,6 +392,17 @@ class ControlPanel {
         this.overlay.classList.toggle(
             "is-visible",
             showOverlay
+        );
+
+        // Display machine results only in dual mode.
+        const showMachineResult =
+            showOverlay &&
+            phase === "REVEALED" &&
+            window.mirrorController?.getMode() === "dual";
+
+        this.machineOverlay.classList.toggle(
+            "is-visible",
+            showMachineResult
         );
     }
 }
