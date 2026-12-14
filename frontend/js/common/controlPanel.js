@@ -162,12 +162,12 @@ class ControlPanel {
         document.getElementById("mirror-container")
             .appendChild(this.overlay);
 
-        // Move the statement to the information screen.
+        // Move the statement to the shared statement area.
         const statement = this.panel.querySelector(
             "#spoken-statement"
         );
 
-        document.getElementById("information-container")
+        document.getElementById("shared-statement-container")
             .appendChild(statement);
 
         // Move the interaction controls to the mirror.

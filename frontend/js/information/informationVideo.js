@@ -182,40 +182,12 @@ class InformationVideo {
             this.statement.textContent = reveal.claim;
         }
 
-        const label = String(
-            reveal.verifiedLabel
-        ).toUpperCase();
-
-        const verdict = {
-
-            REFUTES: {
-                text: "CLAIM REFUTED",
-                className: "refuted"
-            },
-
-            SUPPORTS: {
-                text: "CLAIM SUPPORTED",
-                className: "supported"
-            }
-
-        }[label] || {
-
-            text: "UNVERIFIED",
-            className: "unverified"
-        };
-
         panel.append(
 
             this.createText(
                 "div",
                 "VERIFIED FACT",
                 "fact-label"
-            ),
-
-            this.createText(
-                "h3",
-                verdict.text,
-                `fact-verdict ${verdict.className}`
             ),
 
             this.createText(

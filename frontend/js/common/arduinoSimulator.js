@@ -14,6 +14,7 @@ class ArduinoSimulator {
         this.evaluationDisplay = new EvaluationDisplay(this.panel.panel);
         this.mirror = window.mirrorController;
         this.informationVideo = new InformationVideo();
+        this.statementReveal = new StatementReveal();
         this.evidencePresentation = new EvidencePresentation();
         this.effects = new RoundEffects();
         this.dialogue = new MachineDialogue(flow);
@@ -156,6 +157,9 @@ class ArduinoSimulator {
 
         this.dialogue.stop();
 
+        // Clear the previous visual verdict.
+        this.statementReveal.reset();
+
         await this.evidencePresentation.collapse();
 
         this.informationVideo.reset();
@@ -293,7 +297,12 @@ class ArduinoSimulator {
 
         const reveal = await pendingReveal;
 
-        // Reveal the verified fact without machine dialogue.
+        // Reveal the verified truth of the statement.
+        this.statementReveal.reveal(
+            reveal.verifiedLabel
+        );
+
+        // Display the supporting evidence.
         this.showVerifiedFact(reveal);
 
         // Display the human result after the distortion.
