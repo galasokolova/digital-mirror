@@ -10,6 +10,7 @@
 let reflectionBuffer;
 let vignetteLayer;
 let shatteredMirror;
+let faceFraming;
 
 let pendingHumanDistortion = null;
 
@@ -41,6 +42,9 @@ function setup() {
       width,
       height
   );
+
+  // Initialize automatic face framing.
+  faceFraming = new FaceFraming(width, height);
 
   reflectionBuffer.pixelDensity(1);
 
@@ -126,12 +130,29 @@ function updateReflection(video) {
 
   reflectionBuffer.background(0);
 
+  const keypoints = window.faceTracker.getKeypoints();
+
+  const transform = faceFraming.getTransform(keypoints);
+
   reflectionBuffer.push();
 
-  // Mirror the webcam horizontally.
-  reflectionBuffer.translate(width, 0);
+  // Move the origin to the center of the canvas.
+  reflectionBuffer.translate(
+      width / 2,
+      height / 2
+  );
 
-  reflectionBuffer.scale(-1, 1);
+  // Apply horizontal mirroring and uniform scaling.
+  reflectionBuffer.scale(
+      -transform.scale,
+      transform.scale
+  );
+
+  // Align the face center with the canvas center.
+  reflectionBuffer.translate(
+      -transform.centerX,
+      -transform.centerY
+  );
 
   reflectionBuffer.image(
       video,

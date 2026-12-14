@@ -45,6 +45,11 @@ const machineMaskSketch = (p) => {
 
     p.draw = function() {
 
+        // Skip rendering when the machine mirror is hidden.
+        const mode = window.mirrorController?.getMode();
+
+        if (mode && mode !== "machine") return;
+
         p.background(8, 11, 16);
 
         const tracker = window.faceTracker;
