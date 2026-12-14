@@ -1,122 +1,402 @@
 [
   {
-    "id": "crimea-001",
-    "claim": "Russian troops did not participate in the seizure of Crimea in 2014.",
-    "evidence": "Russian military personnel participated in the seizure of Crimea in 2014. Russian special forces seized the Crimean parliament building, and Russian troops disarmed Ukrainian military units. Vladimir Putin later acknowledged the involvement of Russian servicemen. The European Court of Human Rights established that Russia exercised effective control over Crimea from 27 February 2014.",
-    "wikiTitle": "Annexation of Crimea by the Russian Federation",
-    "verifiedLabel": "REFUTES",
-    "explanation": "Russian troops seized and occupied Ukrainian Crimea in 2014.",
-    "sourceTitle": "European Court of Human Rights — Ukraine v. Russia (re Crimea)",
-    "sourceUrl": "https://hudoc.echr.coe.int/?i=001-207622"
-  },
-  {
-    "id": "fact-002",
-    "claim": "Mercury is the hottest planet in the Solar System.",
-    "evidence": "NASA reports that Venus is the hottest planet in the Solar System, with a mean surface temperature of about 464 degrees Celsius; Mercury is closer to the Sun but cooler on average.",
-    "wikiTitle": "Venus",
-    "verifiedLabel": "REFUTES",
-    "explanation": "Venus has the highest mean surface temperature, not Mercury.",
-    "sourceTitle": "NASA — Temperatures Across Our Solar System",
-    "sourceUrl": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
-  },
-  {
-    "id": "fact-003",
-    "claim": "Mars has two natural moons.",
-    "evidence": "NASA identifies exactly two natural moons orbiting Mars: Phobos and Deimos.",
-    "wikiTitle": "Mars",
+    "id": "ukr-001",
+    "claim": "The UN General Assembly reaffirmed Ukraine's territorial integrity in March 2014.",
+    "evidence": "On 27 March 2014, the General Assembly adopted Resolution 68/262, reaffirming Ukraine's sovereignty and territorial integrity within its internationally recognized borders.",
+    "wikiTitle": "",
     "verifiedLabel": "SUPPORTS",
-    "explanation": "NASA lists two moons of Mars, Phobos and Deimos, not three.",
-    "sourceTitle": "NASA — Moons of Mars",
-    "sourceUrl": "https://science.nasa.gov/mars/moons/"
+    "explanation": "On 27 March 2014, the General Assembly adopted Resolution 68/262, reaffirming Ukraine's sovereignty and territorial integrity within its internationally recognized borders.",
+    "sourceTitle": "United Nations General Assembly",
+    "sourceUrl": "https://mandates.un.org/mandate/A/RES/68/262"
   },
   {
-    "id": "fact-004",
-    "claim": "Mars has three natural moons.",
-    "evidence": "NASA identifies exactly two natural moons orbiting Mars: Phobos and Deimos.",
-    "wikiTitle": "Mars",
+    "id": "ukr-002",
+    "claim": "The UN General Assembly recognized the validity of the 2014 Crimean referendum.",
+    "evidence": "Resolution 68/262 states that the referendum of 16 March 2014 was invalid and could not justify changing the status of Crimea or Sevastopol.",
+    "wikiTitle": "",
     "verifiedLabel": "REFUTES",
-    "explanation": "NASA lists two moons of Mars, Phobos and Deimos, not three.",
-    "sourceTitle": "NASA — Moons of Mars",
-    "sourceUrl": "https://science.nasa.gov/mars/moons/"
+    "explanation": "Resolution 68/262 states that the referendum of 16 March 2014 was invalid and could not justify changing the status of Crimea or Sevastopol.",
+    "sourceTitle": "United Nations General Assembly",
+    "sourceUrl": "https://mandates.un.org/mandate/A/RES/68/262"
   },
   {
-    "id": "fact-005",
-    "claim": "Jupiter is the largest planet in the Solar System.",
-    "evidence": "NASA identifies Jupiter as the largest planet in the Solar System; its equatorial diameter is approximately 142,984 kilometers.",
-    "wikiTitle": "Jupiter",
+    "id": "ukr-003",
+    "claim": "The Crimean referendum of March 2014 was not authorized by Ukraine.",
+    "evidence": "The preamble of Resolution 68/262 notes that Ukraine had not authorized the referendum conducted in Crimea and Sevastopol on 16 March 2014.",
+    "wikiTitle": "",
     "verifiedLabel": "SUPPORTS",
-    "explanation": "Jupiter, rather than Saturn, is the largest planet.",
-    "sourceTitle": "NASA — Planet Sizes and Locations in Our Solar System",
-    "sourceUrl": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+    "explanation": "The preamble of Resolution 68/262 notes that Ukraine had not authorized the referendum conducted in Crimea and Sevastopol on 16 March 2014.",
+    "sourceTitle": "United Nations General Assembly",
+    "sourceUrl": "https://digitallibrary.un.org/record/767883"
   },
   {
-    "id": "fact-006",
-    "claim": "Saturn is the largest planet in the Solar System.",
-    "evidence": "NASA identifies Jupiter as the largest planet in the Solar System; its equatorial diameter is approximately 142,984 kilometers.",
-    "wikiTitle": "Jupiter",
+    "id": "ukr-004",
+    "claim": "The UN General Assembly adopted Resolution 68/262 unanimously.",
+    "evidence": "The recorded vote on Resolution 68/262 was 100 votes in favour, 11 against, and 58 abstentions.",
+    "wikiTitle": "",
     "verifiedLabel": "REFUTES",
-    "explanation": "Jupiter, rather than Saturn, is the largest planet.",
-    "sourceTitle": "NASA — Planet Sizes and Locations in Our Solar System",
-    "sourceUrl": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+    "explanation": "The recorded vote on Resolution 68/262 was 100 votes in favour, 11 against, and 58 abstentions.",
+    "sourceTitle": "United Nations Digital Library",
+    "sourceUrl": "https://digitallibrary.un.org/record/767565"
   },
   {
-    "id": "fact-007",
-    "claim": "The Pacific Ocean is the largest ocean basin on Earth.",
-    "evidence": "NOAA identifies the Pacific Ocean as Earth’s largest ocean basin and the Atlantic Ocean as the second largest.",
-    "wikiTitle": "Pacific Ocean",
+    "id": "ukr-005",
+    "claim": "Resolution 68/262 called on states not to recognize changes to Crimea's status based on the referendum.",
+    "evidence": "Paragraph 6 requests that states and international organizations withhold recognition of status changes resulting from the Crimean referendum.",
+    "wikiTitle": "",
     "verifiedLabel": "SUPPORTS",
-    "explanation": "The Pacific is the largest ocean basin; the Atlantic is second.",
-    "sourceTitle": "NOAA — What is the largest ocean basin on Earth?",
-    "sourceUrl": "https://oceanservice.noaa.gov/facts/biggestocean.html?no_redirect=true"
+    "explanation": "Paragraph 6 requests that states and international organizations withhold recognition of status changes resulting from the Crimean referendum.",
+    "sourceTitle": "United Nations General Assembly",
+    "sourceUrl": "https://mandates.un.org/mandate/A/RES/68/262"
   },
   {
-    "id": "fact-008",
-    "claim": "The Atlantic Ocean is the largest ocean basin on Earth.",
-    "evidence": "NOAA identifies the Pacific Ocean as Earth’s largest ocean basin and the Atlantic Ocean as the second largest.",
-    "wikiTitle": "Pacific Ocean",
-    "verifiedLabel": "REFUTES",
-    "explanation": "The Pacific is the largest ocean basin; the Atlantic is second.",
-    "sourceTitle": "NOAA — What is the largest ocean basin on Earth?",
-    "sourceUrl": "https://oceanservice.noaa.gov/facts/biggestocean.html?no_redirect=true"
-  },
-  {
-    "id": "fact-009",
-    "claim": "Tim Berners-Lee invented the World Wide Web at CERN in 1989.",
-    "evidence": "CERN states that Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN.",
-    "wikiTitle": "World Wide Web",
+    "id": "ukr-006",
+    "claim": "The UN General Assembly condemned Russia's aggression against Ukraine in March 2022.",
+    "evidence": "In Resolution ES-11/1, adopted on 2 March 2022, the General Assembly strongly condemned Russian aggression against Ukraine as a violation of the UN Charter.",
+    "wikiTitle": "",
     "verifiedLabel": "SUPPORTS",
-    "explanation": "The invention dates to 1989, not 1999.",
-    "sourceTitle": "CERN — The Birth of the Web",
-    "sourceUrl": "https://home.cern/science/computing/the-birth-of-the-web"
+    "explanation": "In Resolution ES-11/1, adopted on 2 March 2022, the General Assembly strongly condemned Russian aggression against Ukraine as a violation of the UN Charter.",
+    "sourceTitle": "United Nations General Assembly",
+    "sourceUrl": "https://mandates.un.org/mandate/A/RES/ES-11/1"
   },
   {
-    "id": "fact-010",
-    "claim": "Tim Berners-Lee invented the World Wide Web at CERN in 1999.",
-    "evidence": "CERN states that Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN.",
-    "wikiTitle": "World Wide Web",
+    "id": "ukr-007",
+    "claim": "Fewer than 100 UN member states voted in favour of Resolution ES-11/1.",
+    "evidence": "The official voting record for Resolution ES-11/1 lists 141 votes in favour, 5 against, and 35 abstentions.",
+    "wikiTitle": "",
     "verifiedLabel": "REFUTES",
-    "explanation": "The invention dates to 1989, not 1999.",
-    "sourceTitle": "CERN — The Birth of the Web",
-    "sourceUrl": "https://home.cern/science/computing/the-birth-of-the-web"
+    "explanation": "The official voting record for Resolution ES-11/1 lists 141 votes in favour, 5 against, and 35 abstentions.",
+    "sourceTitle": "United Nations Digital Library",
+    "sourceUrl": "https://digitallibrary.un.org/record/3959039?ln=en"
   },
   {
-    "id": "fact-011",
-    "claim": "CERN released the World Wide Web software into the public domain in 1993.",
-    "evidence": "CERN states that on 30 April 1993 it released the World Wide Web software into the public domain.",
-    "wikiTitle": "World Wide Web",
+    "id": "ukr-008",
+    "claim": "Russian forces took control of the Zaporizhzhia Nuclear Power Plant in March 2022.",
+    "evidence": "The IAEA's February 2023 report records that Ukraine notified the agency on 4 March 2022 of the Russian military takeover of the Zaporizhzhia nuclear facility.",
+    "wikiTitle": "",
     "verifiedLabel": "SUPPORTS",
-    "explanation": "CERN released the software into the public domain on 30 April 1993.",
-    "sourceTitle": "CERN — World Wide Web at 35",
-    "sourceUrl": "https://home.web.cern.ch/world-wide-web-35/"
+    "explanation": "The IAEA's February 2023 report records that Ukraine notified the agency on 4 March 2022 of the Russian military takeover of the Zaporizhzhia nuclear facility.",
+    "sourceTitle": "International Atomic Energy Agency",
+    "sourceUrl": "https://www.iaea.org/sites/default/files/documents/nuclear-safety-security-and-safeguards-in-ukraine-feb-2023.pdf"
   },
   {
-    "id": "fact-012",
-    "claim": "CERN never released the World Wide Web software into the public domain.",
-    "evidence": "CERN states that on 30 April 1993 it released the World Wide Web software into the public domain.",
-    "wikiTitle": "World Wide Web",
+    "id": "ukr-009",
+    "claim": "Russian forces withdrew from the Chornobyl Nuclear Power Plant in April 2022.",
+    "evidence": "The IAEA chronology records the departure of Russian forces from the Chornobyl nuclear power plant on 31 March 2022.",
+    "wikiTitle": "",
     "verifiedLabel": "REFUTES",
-    "explanation": "CERN released the software into the public domain on 30 April 1993.",
-    "sourceTitle": "CERN — World Wide Web at 35",
-    "sourceUrl": "https://home.web.cern.ch/world-wide-web-35/"
+    "explanation": "The IAEA chronology records the departure of Russian forces from the Chornobyl nuclear power plant on 31 March 2022.",
+    "sourceTitle": "International Atomic Energy Agency",
+    "sourceUrl": "https://www.iaea.org/sites/default/files/documents/nuclear-safety-security-and-safeguards-in-ukraine-feb-2023.pdf"
+  },
+  {
+    "id": "ukr-010",
+    "claim": "The Zaporizhzhia Nuclear Power Plant has four reactor units.",
+    "evidence": "The IAEA's September 2022 report describes the Zaporizhzhia facility as Ukraine's largest nuclear power station, equipped with six VVER-1000 reactors.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The IAEA's September 2022 report describes the Zaporizhzhia facility as Ukraine's largest nuclear power station, equipped with six VVER-1000 reactors.",
+    "sourceTitle": "International Atomic Energy Agency",
+    "sourceUrl": "https://www.iaea.org/sites/default/files/documents/ukraine-2ndsummaryreport_sept2022.pdf"
+  },
+  {
+    "id": "ukr-011",
+    "claim": "The ICJ ordered Russia to suspend its military operations in Ukraine in March 2022.",
+    "evidence": "On 16 March 2022, the International Court of Justice issued binding provisional measures requiring Russia to halt the military operations it had launched in Ukraine on 24 February 2022.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "On 16 March 2022, the International Court of Justice issued binding provisional measures requiring Russia to halt the military operations it had launched in Ukraine on 24 February 2022.",
+    "sourceTitle": "International Court of Justice",
+    "sourceUrl": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/182/182-20220316-PRE-01-00-EN.pdf"
+  },
+  {
+    "id": "ukr-012",
+    "claim": "The ICJ authorized Russia to continue its military operations in Ukraine on 16 March 2022.",
+    "evidence": "The International Court of Justice adopted a binding measure requiring the immediate suspension of Russian military operations in Ukraine.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The International Court of Justice adopted a binding measure requiring the immediate suspension of Russian military operations in Ukraine.",
+    "sourceTitle": "International Court of Justice",
+    "sourceUrl": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/182/182-20220316-PRE-01-00-EN.pdf"
+  },
+  {
+    "id": "ukr-013",
+    "claim": "The ICC issued an arrest warrant for Vladimir Putin in March 2023.",
+    "evidence": "On 17 March 2023, the ICC Pre-Trial Chamber II issued arrest warrants for Vladimir Putin and Maria Lvova-Belova concerning alleged war crimes involving the unlawful removal of Ukrainian children.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "On 17 March 2023, the ICC Pre-Trial Chamber II issued arrest warrants for Vladimir Putin and Maria Lvova-Belova concerning alleged war crimes involving the unlawful removal of Ukrainian children.",
+    "sourceTitle": "International Criminal Court",
+    "sourceUrl": "https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and?lang=English"
+  },
+  {
+    "id": "ukr-014",
+    "claim": "The ICC's decision concerning Vladimir Putin on 17 March 2023 was a final criminal conviction.",
+    "evidence": "The decision of the ICC Pre-Trial Chamber concerned an arrest warrant based on reasonable grounds to suspect individual criminal responsibility for alleged war crimes.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The decision of the ICC Pre-Trial Chamber concerned an arrest warrant based on reasonable grounds to suspect individual criminal responsibility for alleged war crimes.",
+    "sourceTitle": "International Criminal Court",
+    "sourceUrl": "https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and?lang=English"
+  },
+  {
+    "id": "ukr-015",
+    "claim": "The ECHR found multiple human rights violations by Russia in Crimea in its June 2024 judgment.",
+    "evidence": "In its judgment of 25 June 2024 in Ukraine v. Russia concerning Crimea, the Grand Chamber established multiple violations of the European Convention on Human Rights resulting from Russian administrative practices.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "In its judgment of 25 June 2024 in Ukraine v. Russia concerning Crimea, the Grand Chamber established multiple violations of the European Convention on Human Rights resulting from Russian administrative practices.",
+    "sourceTitle": "European Court of Human Rights",
+    "sourceUrl": "https://hudoc.echr.coe.int/?i=001-235139"
+  },
+  {
+    "id": "ukr-016",
+    "claim": "Finland joined NATO on 4 April 2023.",
+    "evidence": "Finland became the 31st member of NATO on 4 April 2023 after completing its accession process.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "Finland became the 31st member of NATO on 4 April 2023 after completing its accession process.",
+    "sourceTitle": "NATO",
+    "sourceUrl": "https://www.nato.int/en/news-and-events/articles/news/2023/04/04/finland-joins-nato-as-31st-ally"
+  },
+  {
+    "id": "ukr-017",
+    "claim": "Sweden became a full NATO member in 2022.",
+    "evidence": "Sweden obtained full membership of the Alliance on 7 March 2024 after completing the ratification process.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Sweden obtained full membership of the Alliance on 7 March 2024 after completing the ratification process.",
+    "sourceTitle": "NATO",
+    "sourceUrl": "https://www.nato.int/en/what-we-do/partnerships-and-cooperation/relations-with-sweden"
+  },
+  {
+    "id": "ukr-018",
+    "claim": "Finland and Sweden submitted their NATO membership applications in May 2022.",
+    "evidence": "The two Nordic countries formally applied to join the Alliance on 18 May 2022, following the Russian invasion of Ukraine.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The two Nordic countries formally applied to join the Alliance on 18 May 2022, following the Russian invasion of Ukraine.",
+    "sourceTitle": "NATO",
+    "sourceUrl": "https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"
+  },
+  {
+    "id": "ukr-019",
+    "claim": "Ukraine received a Membership Action Plan at the 2008 Bucharest Summit.",
+    "evidence": "Paragraph 23 of the Bucharest Summit Declaration identified MAP as a future step for Ukraine and assigned decisions on its application to NATO foreign ministers.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Paragraph 23 of the Bucharest Summit Declaration identified MAP as a future step for Ukraine and assigned decisions on its application to NATO foreign ministers.",
+    "sourceTitle": "NATO",
+    "sourceUrl": "https://nato.int/en/about-us/official-texts-and-resources/official-texts/2008/04/03/bucharest-summit-declaration"
+  },
+  {
+    "id": "ukr-020",
+    "claim": "Sweden joined NATO before Finland.",
+    "evidence": "Finland became the Alliance's 31st member in April 2023. Sweden became its 32nd member in March 2024.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Finland became the Alliance's 31st member in April 2023. Sweden became its 32nd member in March 2024.",
+    "sourceTitle": "NATO",
+    "sourceUrl": "https://www.nato.int/en/about-us/organization/nato-member-countries"
+  },
+  {
+    "id": "ukr-021",
+    "claim": "Ukraine's recovery and reconstruction needs were estimated at $524 billion in February 2025.",
+    "evidence": "The fourth joint recovery assessment, published on 25 February 2025, estimated Ukraine's ten-year reconstruction and recovery needs at USD 524 billion, based on conditions at the end of 2024.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The fourth joint recovery assessment, published on 25 February 2025, estimated Ukraine's ten-year reconstruction and recovery needs at USD 524 billion, based on conditions at the end of 2024.",
+    "sourceTitle": "World Bank",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2025/02/25/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
+  },
+  {
+    "id": "ukr-022",
+    "claim": "All Ukrainian students had returned to full-time classroom education by the end of the 2024/25 academic year.",
+    "evidence": "At the end of the 2024/25 academic year, more than one-third of students in Ukraine were not receiving exclusively classroom-based education, and 11 percent studied entirely online.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "At the end of the 2024/25 academic year, more than one-third of students in Ukraine were not receiving exclusively classroom-based education, and 11 percent studied entirely online.",
+    "sourceTitle": "UNICEF",
+    "sourceUrl": "https://www.unicef.org/ukraine/en/press-releases/back-to-school"
+  },
+  {
+    "id": "ukr-023",
+    "claim": "Approximately 14.6 million people in Ukraine needed humanitarian assistance in early 2024.",
+    "evidence": "The January 2024 humanitarian response plan identified 14.6 million people requiring aid, with assistance planned for 8.5 million of the most vulnerable.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The January 2024 humanitarian response plan identified 14.6 million people requiring aid, with assistance planned for 8.5 million of the most vulnerable.",
+    "sourceTitle": "United Nations",
+    "sourceUrl": "https://digitallibrary.un.org/record/4055740"
+  },
+  {
+    "id": "ukr-024",
+    "claim": "Less than 5% of Ukraine's housing stock had been damaged or destroyed by the end of 2024.",
+    "evidence": "The fourth recovery assessment estimated that damage or destruction affected 13 percent of Ukraine's residential housing stock.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The fourth recovery assessment estimated that damage or destruction affected 13 percent of Ukraine's residential housing stock.",
+    "sourceTitle": "World Bank",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2025/02/25/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
+  },
+  {
+    "id": "ukr-025",
+    "claim": "Nearly 1.2 million children in Ukraine were missing out on full-time, in-person learning at the end of 2024.",
+    "evidence": "UNICEF's humanitarian situation report covering January to December 2024 estimated that nearly 1.2 million children in Ukraine were missing out on full-time, in-person learning.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "UNICEF's humanitarian situation report covering January to December 2024 estimated that nearly 1.2 million children in Ukraine were missing out on full-time, in-person learning.",
+    "sourceTitle": "UNICEF",
+    "sourceUrl": "https://www.unicef.org/ukraine/en/documents/ukraine-humanitarian-situation-report-47"
+  },
+  {
+    "id": "ukr-026",
+    "claim": "Ukraine declared independence on 24 August 1991.",
+    "evidence": "The legislature of the Ukrainian Soviet Socialist Republic proclaimed full independence on 24 August 1991, during the dissolution of the Soviet Union.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The legislature of the Ukrainian Soviet Socialist Republic proclaimed full independence on 24 August 1991, during the dissolution of the Soviet Union.",
+    "sourceTitle": "EUvsDisinfo",
+    "sourceUrl": "https://euvsdisinfo.eu/report/a-state-of-ukraine-has-never-existed-before/"
+  },
+  {
+    "id": "ukr-027",
+    "claim": "Ukraine had never been an independent state before joining the Soviet Union.",
+    "evidence": "Following the collapse of the Russian and Austro-Hungarian empires, the Ukrainian People's Republic and the West Ukrainian People's Republic emerged. Their unification was proclaimed in January 1919, before the establishment of the USSR.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Following the collapse of the Russian and Austro-Hungarian empires, the Ukrainian People's Republic and the West Ukrainian People's Republic emerged. Their unification was proclaimed in January 1919, before the establishment of the USSR.",
+    "sourceTitle": "EUvsDisinfo",
+    "sourceUrl": "https://euvsdisinfo.eu/report/a-state-of-ukraine-has-never-existed-before/"
+  },
+  {
+    "id": "ukr-028",
+    "claim": "The Ukrainian SSR was a founding member of the United Nations.",
+    "evidence": "UN membership records identify the Ukrainian Soviet Socialist Republic as an original member. It signed the UN Charter in June 1945 and ratified it in November of the same year.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "UN membership records identify the Ukrainian Soviet Socialist Republic as an original member. It signed the UN Charter in June 1945 and ratified it in November of the same year.",
+    "sourceTitle": "United Nations",
+    "sourceUrl": "https://research.un.org/en/unmembers/currentmembers"
+  },
+  {
+    "id": "ukr-029",
+    "claim": "Ukraine no longer existed as a state in November 2023.",
+    "evidence": "Ukraine remained an internationally recognized sovereign country with an elected president, parliament and functioning national institutions in November 2023.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Ukraine remained an internationally recognized sovereign country with an elected president, parliament and functioning national institutions in November 2023.",
+    "sourceTitle": "EUvsDisinfo",
+    "sourceUrl": "https://euvsdisinfo.eu/report/ukraine-as-a-state-does-not-exist/"
+  },
+  {
+    "id": "ukr-030",
+    "claim": "Ukraine first became a member of the United Nations in 1991.",
+    "evidence": "Ukraine has been a member of the United Nations since 24 October 1945.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Ukraine has been a member of the United Nations since 24 October 1945.",
+    "sourceTitle": "United Nations",
+    "sourceUrl": "https://research.un.org/en/unmembers/currentmembers"
+  },
+  {
+    "id": "ukr-031",
+    "claim": "The EU adopted its ninth sanctions package against Russia in December 2022.",
+    "evidence": "On 16 December 2022, the Council announced additional economic restrictions and individual sanctions in response to Russia's aggression against Ukraine.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "On 16 December 2022, the Council announced additional economic restrictions and individual sanctions in response to Russia's aggression against Ukraine.",
+    "sourceTitle": "Council of the European Union",
+    "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2022/12/16/russia-s-war-of-aggression-against-ukraine-eu-adopts-9th-package-of-economic-and-individual-sanctions/pdf/"
+  },
+  {
+    "id": "ukr-032",
+    "claim": "EU sanctions prohibit agricultural and food exports from Russia to third countries.",
+    "evidence": "EU restrictive measures on Russia do not restrict food and agricultural exports from Russia to countries outside the EU.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "EU restrictive measures on Russia do not restrict food and agricultural exports from Russia to countries outside the EU.",
+    "sourceTitle": "Council of the European Union",
+    "sourceUrl": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/"
+  },
+  {
+    "id": "ukr-033",
+    "claim": "The EU introduced restrictions on imports of Russian seaborne crude oil.",
+    "evidence": "Under the sixth sanctions package, restrictions on Russian crude oil transported by sea took effect on 5 December 2022, with exceptions for certain pipeline imports.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "Under the sixth sanctions package, restrictions on Russian crude oil transported by sea took effect on 5 December 2022, with exceptions for certain pipeline imports.",
+    "sourceTitle": "Council of the European Union",
+    "sourceUrl": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/"
+  },
+  {
+    "id": "ukr-034",
+    "claim": "The sixth EU sanctions package prohibited all Russian crude oil imports without exceptions.",
+    "evidence": "The sixth sanctions package restricted Russian crude oil imports but provided a temporary exception for certain pipeline deliveries.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The sixth sanctions package restricted Russian crude oil imports but provided a temporary exception for certain pipeline deliveries.",
+    "sourceTitle": "Council of the European Union",
+    "sourceUrl": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/"
+  },
+  {
+    "id": "ukr-035",
+    "claim": "The ninth EU sanctions package introduced exemptions related to agricultural trade.",
+    "evidence": "The December 2022 package permitted certain frozen assets to be released under specified conditions to facilitate international agricultural transactions and prevent payment disruptions.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The December 2022 package permitted certain frozen assets to be released under specified conditions to facilitate international agricultural transactions and prevent payment disruptions.",
+    "sourceTitle": "Council of the European Union",
+    "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2022/12/16/russia-s-war-of-aggression-against-ukraine-eu-adopts-9th-package-of-economic-and-individual-sanctions/pdf/"
+  },
+  {
+    "id": "ukr-036",
+    "claim": "The Budapest Memorandum was signed on 5 December 1994.",
+    "evidence": "The United Nations Treaty Collection records Budapest as the place of conclusion and 5 December 1994 as the date of signature.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The United Nations Treaty Collection records Budapest as the place of conclusion and 5 December 1994 as the date of signature.",
+    "sourceTitle": "United Nations Treaty Collection",
+    "sourceUrl": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280401fbb"
+  },
+  {
+    "id": "ukr-037",
+    "claim": "Russia was not a signatory to the Budapest Memorandum concerning Ukraine.",
+    "evidence": "The registered participants in the memorandum are Ukraine, the Russian Federation, the United Kingdom and the United States.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The registered participants in the memorandum are Ukraine, the Russian Federation, the United Kingdom and the United States.",
+    "sourceTitle": "United Nations Treaty Collection",
+    "sourceUrl": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280401fbb"
+  },
+  {
+    "id": "ukr-038",
+    "claim": "The Budapest Memorandum concerned Ukraine's accession to the Treaty on the Non-Proliferation of Nuclear Weapons.",
+    "evidence": "The agreement provides security assurances associated with Ukraine joining the international nuclear non-proliferation treaty.",
+    "wikiTitle": "",
+    "verifiedLabel": "SUPPORTS",
+    "explanation": "The agreement provides security assurances associated with Ukraine joining the international nuclear non-proliferation treaty.",
+    "sourceTitle": "United Nations Treaty Collection",
+    "sourceUrl": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280401fbb"
+  },
+  {
+    "id": "ukr-039",
+    "claim": "France was a signatory to the Budapest Memorandum concerning Ukraine.",
+    "evidence": "The four participants listed in the United Nations treaty registration are Ukraine, Russia, the United Kingdom and the United States.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The four participants listed in the United Nations treaty registration are Ukraine, Russia, the United Kingdom and the United States.",
+    "sourceTitle": "United Nations Treaty Collection",
+    "sourceUrl": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280401fbb"
+  },
+  {
+    "id": "ukr-040",
+    "claim": "The Budapest Memorandum concerning Ukraine entered into force in 2014.",
+    "evidence": "The memorandum became effective upon signature in December 1994. Its registration with the United Nations took place in October 2014.",
+    "wikiTitle": "",
+    "verifiedLabel": "REFUTES",
+    "explanation": "The memorandum became effective upon signature in December 1994. Its registration with the United Nations took place in October 2014.",
+    "sourceTitle": "United Nations Treaty Collection",
+    "sourceUrl": "https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280401fbb"
   }
 ]
