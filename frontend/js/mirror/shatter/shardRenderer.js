@@ -3,17 +3,20 @@
  */
 class ShardRenderer {
 
-    constructor(canvasWidth, canvasHeight) {
+    constructor(canvasWidth, canvasHeight, context) {
 
         this.width = canvasWidth;
         this.height = canvasHeight;
 
-        this.glassLayer = createGraphics(
-            canvasWidth,
-            canvasHeight
-        );
+        this.context = context;
 
-        this.glassLayer.pixelDensity(1);
+        // Create an independent offscreen canvas.
+        this.glassLayer = document.createElement("canvas");
+
+        this.glassLayer.width = canvasWidth;
+        this.glassLayer.height = canvasHeight;
+
+        this.glassContext = this.glassLayer.getContext("2d");
     }
 
     createPolygonPath(ctx, vertices, offsetX = 0, offsetY = 0) {
@@ -124,9 +127,9 @@ class ShardRenderer {
 
     cacheGlassDetails(shards, distortion) {
 
-        this.glassLayer.clear();
+        this.clear();
 
-        const ctx = this.glassLayer.drawingContext;
+        const ctx = this.glassContext;
 
         for (const shard of shards) {
 
@@ -145,7 +148,7 @@ class ShardRenderer {
         distortion
     ) {
 
-        const ctx = drawingContext;
+        const ctx = this.context;
 
         for (const shard of shards) {
 
@@ -197,7 +200,7 @@ class ShardRenderer {
         ctx.globalAlpha = progress;
 
         ctx.drawImage(
-            this.glassLayer.canvas,
+            this.glassLayer,
             0,
             0,
             this.width,
@@ -209,7 +212,7 @@ class ShardRenderer {
 
     renderFallingShard(reflection, shard, distortion) {
 
-        const ctx = drawingContext;
+        const ctx = this.context;
 
         ctx.save();
 
@@ -290,6 +293,11 @@ class ShardRenderer {
 
     clear() {
 
-        this.glassLayer.clear();
+        this.glassContext.clearRect(
+            0,
+            0,
+            this.width,
+            this.height
+        );
     }
 }

@@ -3,10 +3,15 @@
  */
 class ShatteredMirror {
 
-    constructor(canvasWidth, canvasHeight) {
+    constructor(
+        canvasWidth,
+        canvasHeight,
+        context = drawingContext
+    ) {
 
         this.width = canvasWidth;
         this.height = canvasHeight;
+        this.context = context;
 
         this.generator = new ShardGenerator(
             canvasWidth,
@@ -15,7 +20,8 @@ class ShatteredMirror {
 
         this.renderer = new ShardRenderer(
             canvasWidth,
-            canvasHeight
+            canvasHeight,
+            this.context
         );
 
         this.shards = [];
@@ -102,7 +108,7 @@ class ShatteredMirror {
 
         if (!this.isBroken) {
 
-            drawingContext.drawImage(
+            this.context.drawImage(
                 reflection,
                 0,
                 0,
@@ -175,27 +181,23 @@ class ShatteredMirror {
 
         if (this.flashAlpha <= 0) return;
 
-        push();
+        const ctx = this.context;
 
-        noStroke();
+        ctx.save();
 
-        fill(
-            255,
-            255,
-            255,
-            this.flashAlpha
-        );
+        ctx.fillStyle =
+            `rgba(255, 255, 255, ${this.flashAlpha / 255})`;
 
-        rect(
+        ctx.fillRect(
             0,
             0,
             this.width,
             this.height
         );
 
-        pop();
+        ctx.restore();
 
-        this.flashAlpha = max(
+        this.flashAlpha = Math.max(
             0,
             this.flashAlpha - 35 * dt
         );
