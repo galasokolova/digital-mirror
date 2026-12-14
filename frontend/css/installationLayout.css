@@ -743,3 +743,128 @@ body.startup-active #mirror-corridor {
         display: none;
     }
 }
+
+/* ==========================================
+   SHARED VERIFIED EVIDENCE SUMMARY
+   ========================================== */
+
+#verified-summary {
+    position: relative;
+
+    z-index: 1;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    max-height: 22vh;
+
+    padding: 8px 24px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: transparent;
+
+    animation: verified-summary-appear
+    1000ms ease-out both;
+}
+
+#verified-summary[hidden] {
+    display: none;
+}
+
+/* Verified explanation */
+
+.verified-explanation {
+    max-width: 1200px;
+
+    margin: 0;
+
+    color: #cbd5df;
+
+    font-size: clamp(14px, 1.3vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* Evidence source */
+
+.verified-source {
+    color: #899ba9;
+
+    font-size: clamp(11px, 0.9vw, 14px);
+
+    line-height: 1.4;
+}
+
+.verified-source:empty {
+    display: none;
+}
+
+/* Evidence navigation */
+
+#verified-summary .evidence-button {
+    padding: 10px 24px;
+
+    color: #eeeeee;
+
+    background: transparent;
+
+    border: 1px solid
+    rgba(255, 255, 255, 0.5);
+
+    border-radius: 4px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+#verified-summary .evidence-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    box-shadow: none;
+}
+
+/* Hide the summary during documentary playback. */
+
+body.evidence-mode #verified-summary,
+body.startup-active #verified-summary {
+    display: none;
+}
+
+/* Smooth summary appearance. */
+
+@keyframes verified-summary-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #verified-summary {
+        animation: none;
+    }
+}

@@ -160,6 +160,9 @@ class ArduinoSimulator {
         // Clear the previous visual verdict.
         this.statementReveal.reset();
 
+        // Clear the previous evidence summary.
+        this.informationVideo.resetSummary();
+
         await this.evidencePresentation.collapse();
 
         this.informationVideo.reset();

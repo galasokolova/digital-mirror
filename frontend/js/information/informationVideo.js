@@ -12,7 +12,15 @@ class InformationVideo {
             "spoken-statement"
         );
 
-        if (!this.video || !this.statement) {
+        this.summaryPanel = document.getElementById(
+            "verified-summary"
+        );
+
+        if (
+            !this.video ||
+            !this.statement ||
+            !this.summaryPanel
+        ) {
 
             throw new Error(
                 "Information display elements are missing"
@@ -52,6 +60,16 @@ class InformationVideo {
         this.evidencePanel.className = "";
 
         this.evidencePanel.style.display = "none";
+    }
+
+    /**
+     * Clears the verified evidence summary.
+     */
+    resetSummary() {
+
+        this.summaryPanel.replaceChildren();
+
+        this.summaryPanel.hidden = true;
     }
 
     // ==========================================
@@ -163,11 +181,11 @@ class InformationVideo {
 
         this.reset();
 
-        const panel = this.evidencePanel;
+        this.resetSummary();
 
-        panel.className = "fact-summary";
+        const panel = this.summaryPanel;
 
-        panel.style.display = "flex";
+        panel.hidden = false;
 
         if (!reveal) {
 
@@ -185,23 +203,17 @@ class InformationVideo {
         panel.append(
 
             this.createText(
-                "div",
-                "VERIFIED FACT",
-                "fact-label"
-            ),
-
-            this.createText(
                 "p",
                 reveal.explanation ||
                 reveal.evidence ||
                 "Evidence is unavailable.",
-                "fact-text"
+                "verified-explanation"
             ),
 
             this.createText(
                 "div",
                 reveal.sourceTitle || "",
-                "fact-source"
+                "verified-source"
             )
         );
 
