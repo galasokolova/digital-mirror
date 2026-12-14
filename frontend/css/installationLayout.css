@@ -411,3 +411,233 @@ body.evidence-mode #arduino-simulator {
         aspect-ratio: auto;
     }
 }
+
+/* ==========================================
+   MIRROR INTERFACE OVERLAY
+   ========================================== */
+
+#arduino-simulator {
+    display: none;
+}
+
+#mirror-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 48px 24px 24px;
+
+    background: linear-gradient(
+            to bottom,
+            transparent,
+            rgba(0, 0, 0, 0.85)
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 600ms ease;
+}
+
+#mirror-overlay.is-visible {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+/* Question */
+
+#mirror-overlay #statement-label {
+    color: #eeeeee;
+
+    font-size: clamp(16px, 2vw, 24px);
+
+    font-weight: 400;
+
+    letter-spacing: 0;
+
+    text-transform: none;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+/* Trust slider */
+
+#mirror-overlay #trust-input-container {
+    width: 100%;
+
+    max-width: 420px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+}
+
+#mirror-overlay .trust-readout {
+    display: none;
+}
+
+#mirror-overlay #sim-pot {
+    width: 100%;
+}
+
+#mirror-overlay .trust-labels {
+    color: #cccccc;
+}
+
+/* Navigation */
+
+#mirror-overlay .navigation-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0;
+}
+
+#mirror-overlay button {
+    flex: 0 1 auto;
+
+    min-width: 140px;
+
+    padding: 12px 28px;
+
+    color: #eeeeee;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 4px;
+
+    letter-spacing: 2px;
+}
+
+#mirror-overlay button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   INFORMATION SCREEN STATEMENT
+   ========================================== */
+
+#information-container {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+#information-container #spoken-statement {
+    width: 100%;
+
+    padding: 24px;
+
+    color: #eeeeee;
+
+    font-size: clamp(18px, 2.2vw, 32px);
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+#information-container #spoken-statement:empty {
+    display: none;
+}
+
+/* ==========================================
+   HUMAN RESULT OVERLAY
+   ========================================== */
+
+#human-result {
+    width: 100%;
+    max-width: 420px;
+
+    text-align: center;
+
+    animation: human-result-appear 800ms ease both;
+}
+
+.human-result-heading {
+    margin-bottom: 12px;
+
+    color: #cccccc;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.human-result-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+}
+
+.human-result-item {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 4px;
+}
+
+.human-result-item output {
+    font-size: clamp(32px, 4vw, 56px);
+
+    font-weight: 300;
+
+    color: #eeeeee;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.human-result-item span {
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #cccccc;
+}
+
+@keyframes human-result-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

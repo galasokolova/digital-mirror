@@ -162,6 +162,8 @@ class ArduinoSimulator {
 
         this.evaluationDisplay.hide();
 
+        this.panel.hideHumanResult();
+
         this.effects.reset();
 
         this.panel.resetPotentiometer();
@@ -293,6 +295,11 @@ class ArduinoSimulator {
 
         // Reveal the verified fact without machine dialogue.
         this.showVerifiedFact(reveal);
+
+        // Display the human result after the distortion.
+        this.panel.showHumanResult(
+            this.flow.confirmation
+        );
 
         this.panel.setStatus(
             "Explore the evidence or continue."

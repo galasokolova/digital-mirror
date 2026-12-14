@@ -153,6 +153,70 @@ class ControlPanel {
 
         this.trustInputContainer =
             this.panel.querySelector("#trust-input-container");
+
+        // Create an independent interface layer over the mirror.
+        this.overlay = document.createElement("div");
+
+        this.overlay.id = "mirror-overlay";
+
+        document.getElementById("mirror-container")
+            .appendChild(this.overlay);
+
+        // Move the statement to the information screen.
+        const statement = this.panel.querySelector(
+            "#spoken-statement"
+        );
+
+        document.getElementById("information-container")
+            .appendChild(statement);
+
+        // Move the interaction controls to the mirror.
+        this.overlay.append(
+            this.statementLabel,
+            this.trustInputContainer,
+            this.panel.querySelector(".navigation-buttons")
+        );
+
+        // Simplify the question.
+        this.statementLabel.textContent =
+            "How much do you believe this?";
+
+        // Remove the unused statement container.
+        this.panel.querySelector("#statement-container")
+            .remove();
+
+        // Create the human result display.
+        this.humanResult = document.createElement("div");
+
+        this.humanResult.id = "human-result";
+
+        this.humanResult.hidden = true;
+
+        this.humanResult.innerHTML = `
+            <div class="human-result-heading">
+                YOUR RESULT
+            </div>
+        
+            <div class="human-result-grid">
+        
+                <div class="human-result-item">
+                    <output id="result-trust">0%</output>
+                    <span>TRUST</span>
+                </div>
+        
+                <div class="human-result-item">
+                    <output id="result-distortion">0%</output>
+                    <span>DISTORTION</span>
+                </div>
+        
+            </div>
+        `;
+
+        // Place the result above the navigation buttons.
+        this.overlay.insertBefore(
+            this.humanResult,
+            this.overlay.querySelector(".navigation-buttons")
+        );
     }
 
     // ==========================================
@@ -207,6 +271,44 @@ class ControlPanel {
     setStatus(message) {
 
         this.status.textContent = message;
+    }
+
+    showHumanResult(result) {
+
+        const trust = Math.round(
+            result.humanScore * 100
+        );
+
+        const distortion = Math.round(
+            result.humanDistortion * 100
+        );
+
+        this.humanResult.querySelector(
+            "#result-trust"
+        ).textContent = `${trust}%`;
+
+        const distortionOutput =
+            this.humanResult.querySelector(
+                "#result-distortion"
+            );
+
+        distortionOutput.textContent =
+            `${distortion}%`;
+
+        // Gradually change the color from green to red.
+        const hue = 120 * (
+            1 - result.humanDistortion
+        );
+
+        distortionOutput.style.color =
+            `hsl(${hue}, 75%, 65%)`;
+
+        this.humanResult.hidden = false;
+    }
+
+    hideHumanResult() {
+
+        this.humanResult.hidden = true;
     }
 
     // ==========================================
@@ -295,9 +397,20 @@ class ControlPanel {
         ].includes(phase);
 
         this.confirmButton.hidden =
-            !canConfirm;
+            !canConfirm || busy;
 
         this.confirmButton.disabled =
             busy || !canConfirm;
+
+        // Control the visibility of the mirror interface.
+        const showOverlay =
+            !busy &&
+            ["IDLE", "CHOOSING", "ANIMATING", "REVEALED"]
+                .includes(phase);
+
+        this.overlay.classList.toggle(
+            "is-visible",
+            showOverlay
+        );
     }
 }
