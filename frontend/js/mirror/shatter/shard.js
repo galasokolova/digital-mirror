@@ -20,7 +20,7 @@ class Shard {
             vertices[2].y
         ) / 3;
 
-        this.distToImpact = dist(
+        this.distToImpact = ShatterMath.distance(
             this.cx,
             this.cy,
             impactX,
@@ -53,7 +53,7 @@ class Shard {
             canvasWidth
         );
 
-        this.shade = random([
+        this.shade = ShatterMath.random([
             { rgb: "190, 225, 245", alpha: 0.18 },
             { rgb: "10, 18, 30", alpha: 0.32 },
             { rgb: "255, 255, 255", alpha: 0.06 },
@@ -66,7 +66,7 @@ class Shard {
 
         const [a, b, c] = this.vertices;
 
-        return abs(
+        return Math.abs(
             (
                 a.x * (b.y - c.y) +
                 b.x * (c.y - a.y) +
@@ -89,7 +89,7 @@ class Shard {
 
     createEdge(p1, p2) {
 
-        const edgeLen = dist(
+        const edgeLen = ShatterMath.distance(
             p1.x,
             p1.y,
             p2.x,
@@ -98,7 +98,7 @@ class Shard {
 
         if (edgeLen < 0.001) return;
 
-        const edgeAngle = atan2(
+        const edgeAngle = Math.atan2(
             p2.y - p1.y,
             p2.x - p1.x
         );
@@ -115,8 +115,8 @@ class Shard {
             ny = -ny;
         }
 
-        const subSteps = constrain(
-            floor(edgeLen / 28),
+        const subSteps = ShatterMath.clamp(
+            Math.floor(edgeLen / 28),
             1,
             4
         );
@@ -129,11 +129,11 @@ class Shard {
             const t = step / subSteps;
 
             const jag =
-                random(-1.8, 1.8) * this.distortion;
+                ShatterMath.random(-1.8, 1.8) * this.distortion;
 
             edgePts.push({
-                x: lerp(p1.x, p2.x, t) + nx * jag,
-                y: lerp(p1.y, p2.y, t) + ny * jag
+                x: ShatterMath.lerp(p1.x, p2.x, t) + nx * jag,
+                y: ShatterMath.lerp(p1.y, p2.y, t) + ny * jag
             });
         }
 
@@ -141,30 +141,30 @@ class Shard {
 
         edgePts.push(p2);
 
-        const palette = random([
+        const palette = ShatterMath.random([
 
             {
                 color: "220, 240, 255",
-                width: random(0.8, 1.6),
-                alpha: random(0.45, 0.85)
+                width: ShatterMath.random(0.8, 1.6),
+                alpha: ShatterMath.random(0.45, 0.85)
             },
 
             {
                 color: "140, 175, 195",
-                width: random(0.5, 1.1),
-                alpha: random(0.3, 0.6)
+                width: ShatterMath.random(0.5, 1.1),
+                alpha: ShatterMath.random(0.3, 0.6)
             },
 
             {
                 color: "15, 25, 30",
-                width: random(0.7, 1.8),
-                alpha: random(0.55, 0.9)
+                width: ShatterMath.random(0.7, 1.8),
+                alpha: ShatterMath.random(0.55, 0.9)
             },
 
             {
                 color: "255, 255, 255",
-                width: random(0.3, 0.7),
-                alpha: random(0.2, 0.45)
+                width: ShatterMath.random(0.3, 0.7),
+                alpha: ShatterMath.random(0.2, 0.45)
             }
         ]);
 
@@ -176,7 +176,7 @@ class Shard {
 
             width:
                 palette.width *
-                lerp(0.5, 1, this.distortion),
+                ShatterMath.lerp(0.5, 1, this.distortion),
 
             alpha: palette.alpha
         });
@@ -193,65 +193,65 @@ class Shard {
 
     createChips(p1, p2, nx, ny, edgeLen, edgeAngle) {
 
-        const baseChipCount = min(
+        const baseChipCount = Math.min(
             100,
-            floor(edgeLen / random(1, 10))
+            Math.floor(edgeLen / ShatterMath.random(1, 10))
         );
 
-        const chipCount = floor(
+        const chipCount = Math.floor(
             baseChipCount *
-            pow(this.distortion, 2)
+            Math.pow(this.distortion, 2)
         );
 
         for (let i = 0; i < chipCount; i++) {
 
-            const t = random(0.1, 0.6);
-            const inset = random(0.6, 2.4);
+            const t = ShatterMath.random(0.1, 0.6);
+            const inset = ShatterMath.random(0.6, 2.4);
 
             this.chips.push({
 
-                x: lerp(p1.x, p2.x, t) + nx * inset,
+                x: ShatterMath.lerp(p1.x, p2.x, t) + nx * inset,
 
-                y: lerp(p1.y, p2.y, t) + ny * inset,
+                y: ShatterMath.lerp(p1.y, p2.y, t) + ny * inset,
 
-                rx: random(2.0, 4.8),
+                rx: ShatterMath.random(2.0, 4.8),
 
-                ry: random(0.8, 2.0),
+                ry: ShatterMath.random(0.8, 2.0),
 
                 angle:
                     edgeAngle +
-                    random(-0.25, 0.25),
+                    ShatterMath.random(-0.25, 0.25),
 
-                isDark: random() < 0.45,
+                isDark: ShatterMath.random() < 0.45,
 
-                alpha: random(0.2, 0.85)
+                alpha: ShatterMath.random(0.2, 0.85)
             });
         }
     }
 
     createReflectionOffset(impactX, impactY, canvasWidth) {
 
-        const angleFromCenter = atan2(
+        const angleFromCenter = Math.atan2(
             this.cy - impactY,
             this.cx - impactX
         );
 
-        const shift = map(
+        const shift = ShatterMath.map(
             this.distToImpact,
             0,
             canvasWidth * 0.7,
             28,
             8,
             true
-        ) * random(0.5, 1.4) * this.distortion;
+        ) * ShatterMath.random(0.5, 1.4) * this.distortion;
 
         this.targetOffsetX =
-            cos(angleFromCenter) * shift +
-            random(-14, 14) * this.distortion;
+            Math.cos(angleFromCenter) * shift +
+            ShatterMath.random(-14, 14) * this.distortion;
 
         this.targetOffsetY =
-            sin(angleFromCenter) * shift +
-            random(-14, 14) * this.distortion;
+            Math.sin(angleFromCenter) * shift +
+            ShatterMath.random(-14, 14) * this.distortion;
     }
 
     startFalling(isSmallCenter) {
@@ -262,23 +262,23 @@ class Shard {
 
         if (isSmallCenter) {
 
-            this.vx = random(-2.8, 2.8);
-            this.vy = random(-3.5, -0.5);
+            this.vx = ShatterMath.random(-2.8, 2.8);
+            this.vy = ShatterMath.random(-3.5, -0.5);
 
-            this.gravity = random(0.45, 0.6);
+            this.gravity = ShatterMath.random(0.45, 0.6);
 
-            this.vRot = random(-0.07, 0.07);
+            this.vRot = ShatterMath.random(-0.07, 0.07);
 
-            this.delay = random(0, 3);
+            this.delay = ShatterMath.random(0, 3);
 
         } else {
 
-            this.vx = random(-1.2, 1.2);
-            this.vy = random(0.5, 1.8);
+            this.vx = ShatterMath.random(-1.2, 1.2);
+            this.vy = ShatterMath.random(0.5, 1.8);
 
             this.gravity = 2;
 
-            this.vRot = random(-0.025, 0.025);
+            this.vRot = ShatterMath.random(-0.025, 0.025);
 
             this.delay = 5;
         }

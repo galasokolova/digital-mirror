@@ -53,8 +53,9 @@ function setup() {
 
   // Initialize the distortion effect.
   shatteredMirror = new ShatteredMirror(
-      width,
-      height
+    width,
+    height,
+    drawingContext
   );
 
   // Initialize the shared webcam and FaceMesh.
@@ -102,7 +103,8 @@ function draw() {
 
   // Render either the intact or shattered reflection.
   shatteredMirror.render(
-      reflectionBuffer.canvas
+      reflectionBuffer.canvas,
+      deltaTime
   );
 
   // Render the vignette above the reflection.
