@@ -282,7 +282,7 @@ class ArduinoSimulator {
             setTimeout(resolve, 600)
         );
 
-        // Apply human distortion.
+        // Apply both mirror distortion effects.
         const distortion = this.effects.apply(
             this.flow.confirmation
         );
@@ -292,8 +292,13 @@ class ArduinoSimulator {
             distortion.human
         );
 
+        console.log(
+            "[Machine distortion]",
+            distortion.machine
+        );
+
         this.panel.setStatus(
-            "Observe your reflection."
+            "Observe both reflections."
         );
 
         // Allow the participant to observe the distortion.
