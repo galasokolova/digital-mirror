@@ -147,7 +147,6 @@ class ArduinoSimulator {
 
     async startNext() {
 
-        // The first interaction activates the introduction.
         if (!this.introCompleted) {
 
             await this.playIntroduction();
@@ -169,6 +168,11 @@ class ArduinoSimulator {
 
         try {
 
+            // Restore the human reflection.
+            this.mirror.showHuman();
+
+            await this.mirror.waitForTransition();
+
             this.informationVideo.statement.textContent = "";
 
             this.panel.setStatus("Loading statement...");
@@ -180,20 +184,13 @@ class ArduinoSimulator {
 
             await pending;
 
-            // Introduce the video.
-            this.panel.setStatus("Listen to the mirror.");
-
-            await this.speakAsMachine(
-                "BEFORE_VIDEO"
-            );
-
-            // Display the human reflection during playback.
+            // Present the claim without machine dialogue.
             this.panel.setStatus("Watch the video.");
 
-            // Reduce the soundtrack while the claim video plays.
             this.music.setContext("video");
 
             try {
+
                 await this.informationVideo.loadClaim(
                     this.flow.claim,
                     () => {
@@ -202,30 +199,17 @@ class ArduinoSimulator {
                         );
                     }
                 );
+
             } finally {
+
                 this.music.setContext("normal");
             }
 
-            // Move to the evaluation phase.
+            // Enable the human evaluation.
             this.flow.videoEnded();
 
             this.flow.setHumanScore(0.5);
 
-            this.updateUI();
-
-            // Ask immediately after playback.
-            this.panel.setStatus("Listen to the mirror.");
-
-            await this.speakAsMachine(
-
-                "CHOOSING",
-
-                {
-                    claim: this.flow.claim?.text
-                }
-            );
-
-            // The human reflection is restored.
             this.panel.setStatus(
                 "Evaluate the statement."
             );
@@ -267,44 +251,23 @@ class ArduinoSimulator {
             this.updateUI();
 
             await pending;
-
-            const result = this.flow.confirmation;
-
-            // Display both evaluation results.
-            this.evaluationDisplay.show(
-
-                result.humanScore,
-
-                result.machineScore
-            );
-
-            this.panel.setStatus(
-                "Comparing evaluations..."
-            );
-
-            // Display the machine and pronounce both scores.
-            await this.speakAsMachine(
-
-                "ANIMATING",
-
-                {
-                    claim: this.flow.claim?.text,
-
-                    humanScore: result.humanScore,
-
-                    machineScore: result.machineScore
-                }
-            );
-
-        } else {
-
-            // Restore the human reflection when retrying.
-            this.mirror.showHuman();
-
-            await this.mirror.waitForTransition();
         }
 
-        // Apply human distortion only.
+        // Keep the human reflection visible.
+        this.dialogue.stop();
+
+        this.evaluationDisplay.hide();
+
+        this.mirror.showHuman();
+
+        await this.mirror.waitForTransition();
+
+        // Create a short dramatic pause.
+        await new Promise(resolve =>
+            setTimeout(resolve, 600)
+        );
+
+        // Apply human distortion.
         const distortion = this.effects.apply(
             this.flow.confirmation
         );
@@ -318,7 +281,7 @@ class ArduinoSimulator {
             "Observe your reflection."
         );
 
-        // Allow the visitor to observe the distortion.
+        // Allow the participant to observe the distortion.
         await this.evidencePresentation.waitForDistortion();
 
         // Retrieve the verified result.
@@ -328,24 +291,8 @@ class ArduinoSimulator {
 
         const reveal = await pendingReveal;
 
-        // Display the verified fact on the information screen.
+        // Reveal the verified fact without machine dialogue.
         this.showVerifiedFact(reveal);
-
-        this.updateUI();
-
-        // Introduce the verified evidence.
-        await this.speakAsMachine(
-
-            "REVEALED",
-
-            {
-                claim: this.flow.claim?.text,
-
-                verifiedLabel: reveal.verifiedLabel,
-
-                explanation: reveal.explanation
-            }
-        );
 
         this.panel.setStatus(
             "Explore the evidence or continue."
