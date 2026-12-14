@@ -641,3 +641,73 @@ body.evidence-mode #arduino-simulator {
         transform: translateY(0);
     }
 }
+
+/* ==========================================
+   MIRROR CORRIDOR LAYOUT
+   ========================================== */
+
+@media (min-width: 701px) {
+
+    body {
+        background: #080b10;
+
+        padding:
+                clamp(32px, 10vh, 120px)
+                clamp(24px, 5vw, 100px);
+    }
+
+    .canvas-row {
+        max-width: none;
+
+        align-items: stretch;
+
+        gap: clamp(12px, 2vw, 32px);
+    }
+}
+
+/* Remove the previous decorative frames. */
+
+#mirror-container,
+#information-container {
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* ==========================================
+   MIRROR CORRIDOR BACKGROUND
+   ========================================== */
+
+#mirror-corridor {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+.canvas-row {
+    position: relative;
+
+    z-index: 1;
+}
+
+/* Hide the corridor during the introduction. */
+
+body.startup-active #mirror-corridor {
+    display: none;
+}
+
+/* Preserve the mobile layout. */
+
+@media (max-width: 700px) {
+
+    #mirror-corridor {
+        display: none;
+    }
+}
