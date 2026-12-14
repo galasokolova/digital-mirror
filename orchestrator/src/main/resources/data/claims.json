@@ -1,5 +1,15 @@
 [
   {
+    "id": "crimea-001",
+    "claim": "Russian troops did not participate in the seizure of Crimea in 2014.",
+    "evidence": "Russian military personnel participated in the seizure of Crimea in 2014. Russian special forces seized the Crimean parliament building, and Russian troops disarmed Ukrainian military units. Vladimir Putin later acknowledged the involvement of Russian servicemen. The European Court of Human Rights established that Russia exercised effective control over Crimea from 27 February 2014.",
+    "wikiTitle": "Annexation of Crimea by the Russian Federation",
+    "verifiedLabel": "REFUTES",
+    "explanation": "Russian troops seized and occupied Ukrainian Crimea in 2014.",
+    "sourceTitle": "European Court of Human Rights — Ukraine v. Russia (re Crimea)",
+    "sourceUrl": "https://hudoc.echr.coe.int/?i=001-207622"
+  },
+  {
     "id": "ukr-001",
     "claim": "The UN General Assembly reaffirmed Ukraine's territorial integrity in March 2014.",
     "evidence": "On 27 March 2014, the General Assembly adopted Resolution 68/262, reaffirming Ukraine's sovereignty and territorial integrity within its internationally recognized borders.",
