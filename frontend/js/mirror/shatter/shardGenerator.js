@@ -24,9 +24,9 @@ class ShardGenerator {
             };
         }
 
-        const pointCount = max(
+        const pointCount = Math.max(
             1,
-            round(this.maxShatterPoints * distortion)
+            Math.round(this.maxShatterPoints * distortion)
         );
 
         const points = this.generatePoints(
@@ -79,20 +79,20 @@ class ShardGenerator {
             [-pad, this.height + pad]
         );
 
-        const edgePointCount = round(
+        const edgePointCount = Math.round(
             this.maxEdgePoints * distortion
         );
 
         // Generate boundary points.
         for (let i = 0; i < edgePointCount; i++) {
 
-            const edge = floor(random(4));
+            const edge = Math.floor(ShatterMath.random(4));
 
             switch (edge) {
 
                 case 0:
                     points.push([
-                        random(-pad, this.width + pad),
+                        ShatterMath.random(-pad, this.width + pad),
                         -pad
                     ]);
                     break;
@@ -100,13 +100,13 @@ class ShardGenerator {
                 case 1:
                     points.push([
                         this.width + pad,
-                        random(-pad, this.height + pad)
+                        ShatterMath.random(-pad, this.height + pad)
                     ]);
                     break;
 
                 case 2:
                     points.push([
-                        random(-pad, this.width + pad),
+                        ShatterMath.random(-pad, this.width + pad),
                         this.height + pad
                     ]);
                     break;
@@ -114,7 +114,7 @@ class ShardGenerator {
                 case 3:
                     points.push([
                         -pad,
-                        random(-pad, this.height + pad)
+                        ShatterMath.random(-pad, this.height + pad)
                     ]);
                     break;
             }
@@ -128,15 +128,15 @@ class ShardGenerator {
         // Generate fracture points around the impact.
         for (let i = 0; i < pointCount; i++) {
 
-            const angle = random(TWO_PI);
+            const angle = ShatterMath.random(Math.PI * 2);
 
             const radius =
-                pow(random(), 2.2) *
+                Math.pow(ShatterMath.random(), 2.2) *
                 maxDist *
                 0.85;
 
-            const px = cx + cos(angle) * radius;
-            const py = cy + sin(angle) * radius;
+            const px = cx + Math.cos(angle) * radius;
+            const py = cy + Math.sin(angle) * radius;
 
             points.push([px, py]);
         }

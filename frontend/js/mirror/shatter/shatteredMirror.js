@@ -3,10 +3,15 @@
  */
 class ShatteredMirror {
 
-    constructor(canvasWidth, canvasHeight) {
+    constructor(
+        canvasWidth,
+        canvasHeight,
+        context
+    ) {
 
         this.width = canvasWidth;
         this.height = canvasHeight;
+        this.context = context;
 
         this.generator = new ShardGenerator(
             canvasWidth,
@@ -15,7 +20,8 @@ class ShatteredMirror {
 
         this.renderer = new ShardRenderer(
             canvasWidth,
-            canvasHeight
+            canvasHeight,
+            this.context
         );
 
         this.shards = [];
@@ -45,7 +51,7 @@ class ShatteredMirror {
 
         this.reset();
 
-        this.distortion = constrain(
+        this.distortion = ShatterMath.clamp(
             intensity,
             0,
             1
@@ -96,13 +102,13 @@ class ShatteredMirror {
         });
     }
 
-    render(reflection) {
+    render(reflection, deltaTimeMs) {
 
         if (!reflection) return;
 
         if (!this.isBroken) {
 
-            drawingContext.drawImage(
+            this.context.drawImage(
                 reflection,
                 0,
                 0,
@@ -114,8 +120,8 @@ class ShatteredMirror {
         }
 
         // Normalize animation speed to 60 FPS.
-        const dt = constrain(
-            deltaTime / (1000 / 60),
+        const dt = ShatterMath.clamp(
+            deltaTimeMs / (1000 / 60),
             0,
             3
         );
@@ -123,7 +129,7 @@ class ShatteredMirror {
         const progressSpeed =
             1 - Math.pow(1 - 0.45, dt);
 
-        this.shatterProgress = lerp(
+        this.shatterProgress = ShatterMath.lerp(
             this.shatterProgress,
             1,
             progressSpeed
@@ -175,27 +181,23 @@ class ShatteredMirror {
 
         if (this.flashAlpha <= 0) return;
 
-        push();
+        const ctx = this.context;
 
-        noStroke();
+        ctx.save();
 
-        fill(
-            255,
-            255,
-            255,
-            this.flashAlpha
-        );
+        ctx.fillStyle =
+            `rgba(255, 255, 255, ${this.flashAlpha / 255})`;
 
-        rect(
+        ctx.fillRect(
             0,
             0,
             this.width,
             this.height
         );
 
-        pop();
+        ctx.restore();
 
-        this.flashAlpha = max(
+        this.flashAlpha = Math.max(
             0,
             this.flashAlpha - 35 * dt
         );

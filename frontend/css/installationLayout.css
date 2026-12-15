@@ -57,7 +57,8 @@ body {
 
 /* Preserve the original canvas proportions. */
 
-#mirror-container canvas.p5Canvas {
+#mirror-container canvas.p5Canvas,
+#information-container canvas.p5Canvas {
     object-fit: contain;
 }
 
@@ -409,5 +410,518 @@ body.evidence-mode #arduino-simulator {
         height: calc(100dvh - 16px);
 
         aspect-ratio: auto;
+    }
+}
+
+/* ==========================================
+   MIRROR INTERFACE OVERLAY
+   ========================================== */
+
+#arduino-simulator {
+    display: none;
+}
+
+#mirror-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 48px 24px 24px;
+
+    background: transparent;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 600ms ease;
+}
+
+#mirror-overlay.is-visible {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+/* Question */
+
+#mirror-overlay #statement-label {
+    color: #eeeeee;
+
+    font-size: clamp(16px, 2vw, 24px);
+
+    font-weight: 400;
+
+    letter-spacing: 0;
+
+    text-transform: none;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+/* Trust slider */
+
+#mirror-overlay #trust-input-container {
+    width: 100%;
+
+    max-width: 420px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+}
+
+#mirror-overlay .trust-readout {
+    display: none;
+}
+
+#mirror-overlay #sim-pot {
+    width: 100%;
+
+    accent-color: #b8c5d0;
+}
+
+#mirror-overlay .trust-labels {
+    color: #cccccc;
+}
+
+/* Navigation */
+
+#mirror-overlay .navigation-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0;
+}
+
+#mirror-overlay button {
+    flex: 0 1 auto;
+
+    min-width: 140px;
+
+    padding: 12px 28px;
+
+    color: #eeeeee;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 4px;
+
+    letter-spacing: 2px;
+}
+
+#mirror-overlay button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   INFORMATION SCREEN STATEMENT
+   ========================================== */
+
+#information-container {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+/* ==========================================
+   SHARED STATEMENT AREA
+   ========================================== */
+
+#shared-statement-container {
+    position: relative;
+
+    z-index: 1;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    min-height: clamp(64px, 10vh, 100px);
+
+    box-sizing: border-box;
+
+    background: transparent;
+}
+
+#shared-statement-container #spoken-statement {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0;
+    padding: 12px 24px;
+
+    color: #eeeeee;
+
+    font-size: clamp(18px, 2vw, 30px);
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+/* Preserve the layout when the statement is empty. */
+
+#shared-statement-container #spoken-statement:empty {
+    visibility: hidden;
+}
+
+/* Hide the statement area on the activation screen. */
+
+body.startup-active #shared-statement-container {
+    display: none;
+}
+
+/* ==========================================
+   SHARED MIRROR RESULT DISPLAY
+   ========================================== */
+
+.mirror-result {
+    width: 100%;
+    max-width: 420px;
+
+    text-align: center;
+
+    animation: mirror-result-appear 800ms ease both;
+}
+
+.mirror-result[hidden] {
+    display: none;
+}
+
+.mirror-result-heading {
+    margin-bottom: 12px;
+
+    color: #cccccc;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.mirror-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+}
+
+.mirror-result-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+}
+
+.mirror-result-item output {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+
+    color: #eeeeee;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.mirror-result-item span {
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #cccccc;
+}
+
+@keyframes mirror-result-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MACHINE RESULT OVERLAY
+   ========================================== */
+
+#machine-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 48px 24px 24px;
+
+    box-sizing: border-box;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 600ms ease;
+}
+
+#machine-overlay.is-visible {
+    opacity: 1;
+}
+
+/* Reserve space for the human navigation button. */
+
+#machine-overlay::after {
+    content: "";
+
+    display: block;
+
+    height: 54px;
+}
+
+body.evidence-mode #machine-overlay,
+body.startup-active #machine-overlay {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mirror-result {
+        animation: none;
+    }
+
+    #machine-overlay {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   MIRROR CORRIDOR LAYOUT
+   ========================================== */
+
+@media (min-width: 701px) {
+
+    body {
+        background: #080b10;
+
+        padding:
+                clamp(32px, 10vh, 120px)
+                clamp(24px, 5vw, 100px);
+    }
+
+    .canvas-row {
+        max-width: none;
+
+        align-items: stretch;
+
+        gap: clamp(12px, 2vw, 32px);
+    }
+}
+
+/* Remove the previous decorative frames. */
+
+#mirror-container,
+#information-container {
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* ==========================================
+   MIRROR CORRIDOR BACKGROUND
+   ========================================== */
+
+#mirror-corridor {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+.canvas-row {
+    position: relative;
+
+    z-index: 1;
+}
+
+/* Hide the corridor during the introduction. */
+
+body.startup-active #mirror-corridor {
+    display: none;
+}
+
+/* Preserve the mobile layout. */
+
+@media (max-width: 700px) {
+
+    #mirror-corridor {
+        display: none;
+    }
+}
+
+/* ==========================================
+   SHARED VERIFIED EVIDENCE SUMMARY
+   ========================================== */
+
+#verified-summary {
+    position: relative;
+
+    z-index: 1;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    max-height: 22vh;
+
+    padding: 8px 24px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: transparent;
+
+    animation: verified-summary-appear
+    1000ms ease-out both;
+}
+
+#verified-summary[hidden] {
+    display: none;
+}
+
+/* Verified explanation */
+
+.verified-explanation {
+    max-width: 1200px;
+
+    margin: 0;
+
+    color: #cbd5df;
+
+    font-size: clamp(14px, 1.3vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* Evidence source */
+
+.verified-source {
+    color: #899ba9;
+
+    font-size: clamp(11px, 0.9vw, 14px);
+
+    line-height: 1.4;
+}
+
+.verified-source:empty {
+    display: none;
+}
+
+/* Evidence navigation */
+
+#verified-summary .evidence-button {
+    padding: 10px 24px;
+
+    color: #eeeeee;
+
+    background: transparent;
+
+    border: 1px solid
+    rgba(255, 255, 255, 0.5);
+
+    border-radius: 4px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+#verified-summary .evidence-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    box-shadow: none;
+}
+
+/* Hide the summary during documentary playback. */
+
+body.evidence-mode #verified-summary,
+body.startup-active #verified-summary {
+    display: none;
+}
+
+/* Smooth summary appearance. */
+
+@keyframes verified-summary-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #verified-summary {
+        animation: none;
     }
 }

@@ -10,6 +10,12 @@ const machineMaskSketch = (p) => {
     let renderer;
     let machineSpeech;
 
+    // Machine mirror distortion.
+    let shatteredMirror;
+    let sourceCanvas;
+    let shatterCanvas;
+    let shatterContext;
+
     let speaking = false;
 
     // ==========================================
@@ -18,14 +24,39 @@ const machineMaskSketch = (p) => {
 
     p.setup = function() {
 
-        p.createCanvas(
+        const canvas = p.createCanvas(
             640,
             480,
             p.WEBGL
         );
 
+        sourceCanvas = canvas.elt;
+
         p.pixelDensity(1);
         p.frameRate(30);
+
+        // Create a separate 2D canvas for the shatter effect.
+        shatterCanvas = document.createElement("canvas");
+
+        shatterCanvas.id = "machine-shatter-canvas";
+
+        shatterCanvas.width = p.width;
+        shatterCanvas.height = p.height;
+
+        shatterCanvas.hidden = true;
+
+        document.getElementById("side-canvas-container")
+            .appendChild(shatterCanvas);
+
+        // Initialize the 2D rendering context.
+        shatterContext = shatterCanvas.getContext("2d");
+
+        // Reuse the shared shatter engine.
+        shatteredMirror = new ShatteredMirror(
+            p.width,
+            p.height,
+            shatterContext
+        );
 
         geometry = new MachineFaceGeometry(p);
 
@@ -44,6 +75,15 @@ const machineMaskSketch = (p) => {
     // ==========================================
 
     p.draw = function() {
+
+        // Skip rendering when the machine mirror is hidden.
+        const mode = window.mirrorController?.getMode();
+
+        if (
+            mode &&
+            mode !== "machine" &&
+            mode !== "dual"
+        ) return;
 
         p.background(8, 11, 16);
 
@@ -79,6 +119,64 @@ const machineMaskSketch = (p) => {
             geometry.getPoints(),
             geometry.getTriangles()
         );
+
+        // Render the distorted machine reflection.
+        if (shatteredMirror?.getIsBroken()) {
+
+            // Clear the previous frame.
+            shatterContext.fillStyle = "#080b10";
+
+            shatterContext.fillRect(
+                0,
+                0,
+                shatterCanvas.width,
+                shatterCanvas.height
+            );
+
+            // Apply distortion to the current WEBGL frame.
+            shatteredMirror.render(
+                sourceCanvas,
+                p.deltaTime
+            );
+        }
+    };
+
+    // ==========================================
+// DISTORTION CONTROL
+// ==========================================
+
+    p.setDistortion = function(value) {
+
+        if (
+            !Number.isFinite(value) ||
+            value < 0 ||
+            value > 1
+        ) {
+            throw new Error("Invalid machine distortion.");
+        }
+
+        if (!shatteredMirror) return;
+
+        shatteredMirror.setDistortion(value);
+
+        const isBroken = shatteredMirror.getIsBroken();
+
+        shatterCanvas.hidden = !isBroken;
+
+        // Keep WEBGL rendering active behind the 2D canvas.
+        sourceCanvas.style.opacity =
+            isBroken ? "0" : "";
+    };
+
+    p.resetDistortion = function() {
+
+        if (!shatteredMirror) return;
+
+        shatteredMirror.reset();
+
+        shatterCanvas.hidden = true;
+
+        sourceCanvas.style.opacity = "";
     };
 
     // ==========================================

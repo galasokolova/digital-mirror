@@ -108,10 +108,31 @@
 }
 
 /* ==========================================
+   DUAL REFLECTION MODE
+   ========================================== */
+
+/* Human reflection on the left screen. */
+
+#mirror-container[data-mode="dual"]
+#human-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Machine reflection on the right screen. */
+
+#information-container[data-mode="dual"]
+#side-canvas-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================
    CANVAS SIZING
    ========================================== */
 
-#mirror-container canvas.p5Canvas {
+#mirror-container canvas.p5Canvas,
+#information-container canvas.p5Canvas {
     position: absolute;
 
     inset: 0;
@@ -163,4 +184,34 @@
 
         gap: 16px;
     }
+}
+
+/* ==========================================
+   MACHINE SHATTER CANVAS
+   ========================================== */
+
+#machine-shatter-canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    /* Smoothly blend the shattered mirror into the background. */
+    mask-image: radial-gradient(
+            ellipse 50% 50% at center,
+            black 45%,
+            transparent 90%
+    );
+}
+
+#machine-shatter-canvas[hidden] {
+    display: none;
 }

@@ -14,6 +14,7 @@ class ArduinoSimulator {
         this.evaluationDisplay = new EvaluationDisplay(this.panel.panel);
         this.mirror = window.mirrorController;
         this.informationVideo = new InformationVideo();
+        this.statementReveal = new StatementReveal();
         this.evidencePresentation = new EvidencePresentation();
         this.effects = new RoundEffects();
         this.dialogue = new MachineDialogue(flow);
@@ -147,7 +148,6 @@ class ArduinoSimulator {
 
     async startNext() {
 
-        // The first interaction activates the introduction.
         if (!this.introCompleted) {
 
             await this.playIntroduction();
@@ -157,17 +157,30 @@ class ArduinoSimulator {
 
         this.dialogue.stop();
 
+        // Clear the previous visual verdict.
+        this.statementReveal.reset();
+
+        // Clear the previous evidence summary.
+        this.informationVideo.resetSummary();
+
         await this.evidencePresentation.collapse();
 
         this.informationVideo.reset();
 
         this.evaluationDisplay.hide();
 
+        this.panel.hideResults();
+
         this.effects.reset();
 
         this.panel.resetPotentiometer();
 
         try {
+
+            // Restore the human reflection.
+            this.mirror.showHuman();
+
+            await this.mirror.waitForTransition();
 
             this.informationVideo.statement.textContent = "";
 
@@ -180,20 +193,13 @@ class ArduinoSimulator {
 
             await pending;
 
-            // Introduce the video.
-            this.panel.setStatus("Listen to the mirror.");
-
-            await this.speakAsMachine(
-                "BEFORE_VIDEO"
-            );
-
-            // Display the human reflection during playback.
+            // Present the claim without machine dialogue.
             this.panel.setStatus("Watch the video.");
 
-            // Reduce the soundtrack while the claim video plays.
             this.music.setContext("video");
 
             try {
+
                 await this.informationVideo.loadClaim(
                     this.flow.claim,
                     () => {
@@ -202,30 +208,23 @@ class ArduinoSimulator {
                         );
                     }
                 );
+
             } finally {
+
                 this.music.setContext("normal");
             }
 
-            // Move to the evaluation phase.
+            // Hide the completed claim video.
+            this.informationVideo.reset();
+
+            // Display both reflections.
+            this.mirror.showDual();
+
+            // Enable the human evaluation.
             this.flow.videoEnded();
 
             this.flow.setHumanScore(0.5);
 
-            this.updateUI();
-
-            // Ask immediately after playback.
-            this.panel.setStatus("Listen to the mirror.");
-
-            await this.speakAsMachine(
-
-                "CHOOSING",
-
-                {
-                    claim: this.flow.claim?.text
-                }
-            );
-
-            // The human reflection is restored.
             this.panel.setStatus(
                 "Evaluate the statement."
             );
@@ -267,44 +266,23 @@ class ArduinoSimulator {
             this.updateUI();
 
             await pending;
-
-            const result = this.flow.confirmation;
-
-            // Display both evaluation results.
-            this.evaluationDisplay.show(
-
-                result.humanScore,
-
-                result.machineScore
-            );
-
-            this.panel.setStatus(
-                "Comparing evaluations..."
-            );
-
-            // Display the machine and pronounce both scores.
-            await this.speakAsMachine(
-
-                "ANIMATING",
-
-                {
-                    claim: this.flow.claim?.text,
-
-                    humanScore: result.humanScore,
-
-                    machineScore: result.machineScore
-                }
-            );
-
-        } else {
-
-            // Restore the human reflection when retrying.
-            this.mirror.showHuman();
-
-            await this.mirror.waitForTransition();
         }
 
-        // Apply human distortion only.
+        // Preserve both reflections during evaluation.
+        this.dialogue.stop();
+
+        this.evaluationDisplay.hide();
+
+        this.mirror.showDual();
+
+        await this.mirror.waitForTransition();
+
+        // Create a short dramatic pause.
+        await new Promise(resolve =>
+            setTimeout(resolve, 600)
+        );
+
+        // Apply both mirror distortion effects.
         const distortion = this.effects.apply(
             this.flow.confirmation
         );
@@ -314,11 +292,16 @@ class ArduinoSimulator {
             distortion.human
         );
 
-        this.panel.setStatus(
-            "Observe your reflection."
+        console.log(
+            "[Machine distortion]",
+            distortion.machine
         );
 
-        // Allow the visitor to observe the distortion.
+        this.panel.setStatus(
+            "Observe both reflections."
+        );
+
+        // Allow the participant to observe the distortion.
         await this.evidencePresentation.waitForDistortion();
 
         // Retrieve the verified result.
@@ -328,23 +311,17 @@ class ArduinoSimulator {
 
         const reveal = await pendingReveal;
 
-        // Display the verified fact on the information screen.
+        // Reveal the verified truth of the statement.
+        this.statementReveal.reveal(
+            reveal.verifiedLabel
+        );
+
+        // Display the supporting evidence.
         this.showVerifiedFact(reveal);
 
-        this.updateUI();
-
-        // Introduce the verified evidence.
-        await this.speakAsMachine(
-
-            "REVEALED",
-
-            {
-                claim: this.flow.claim?.text,
-
-                verifiedLabel: reveal.verifiedLabel,
-
-                explanation: reveal.explanation
-            }
+        // Display the results after the distortion.
+        this.panel.showResults(
+            this.flow.confirmation
         );
 
         this.panel.setStatus(
@@ -526,4 +503,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
     window.arduinoSimulator =
         new ArduinoSimulator(interactionFlow);
+
+    // Initialize the physical Arduino adapter.
+    window.arduinoHardwareAdapter =
+        new ArduinoHardwareAdapter(
+            window.arduinoSimulator
+        );
+
+    window.arduinoHardwareAdapter.start();
 });

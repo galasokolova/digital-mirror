@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/evidenceAnimation.css">
   <link rel="stylesheet" href="css/evaluationDisplay.css">
   <link rel="stylesheet" href="css/installationLayout.css">
+  <link rel="stylesheet" href="css/statementReveal.css">
   <link rel="stylesheet" href="css/intro.css">
   <link rel="stylesheet" href="css/startScreen.css">
 
@@ -91,32 +92,42 @@
 
 </div>
 
-<!-- Shared application logic -->
+<!-- Shared statement area -->
+<div id="shared-statement-container"></div>
 
+<!-- Shared verified evidence summary -->
+<div id="verified-summary" hidden></div>
+
+<!-- Shared application logic -->
 <script src="js/common/claimApi.js"></script>
 <script src="js/common/speechApi.js"></script>
 <script src="js/common/interactionFlow.js"></script>
 
 <!-- Information screen -->
-
 <script src="js/information/videoRegistry.js"></script>
 <script src="js/information/evidenceRegistry.js"></script>
 <script src="js/information/evidenceSequence.js"></script>
 <script src="js/information/evidencePresentation.js"></script>
 <script src="js/information/informationVideo.js"></script>
+<script src="js/information/statementReveal.js"></script>
 
 <!-- Shared face tracking -->
 <script src="js/mirror/faceTracker.js"></script>
+<script src="js/mirror/faceFraming.js"></script>
 
 <!-- Unified mirror controller -->
 <script src="js/mirror/mirrorController.js"></script>
 
+<!-- Generative mirror corridor -->
+<script src="js/mirror/corridor/mirrorCorridor.js"></script>
+
 <!-- Shattered mirror engine -->
-<script src="js/human/shatter/delaunay.js"></script>
-<script src="js/human/shatter/shard.js"></script>
-<script src="js/human/shatter/shardGenerator.js"></script>
-<script src="js/human/shatter/shardRenderer.js"></script>
-<script src="js/human/shatter/shatteredMirror.js"></script>
+<script src="js/mirror/shatter/shatterMath.js"></script>
+<script src="js/mirror/shatter/delaunay.js"></script>
+<script src="js/mirror/shatter/shard.js"></script>
+<script src="js/mirror/shatter/shardGenerator.js"></script>
+<script src="js/mirror/shatter/shardRenderer.js"></script>
+<script src="js/mirror/shatter/shatteredMirror.js"></script>
 
 <!-- Human Mirror -->
 <script src="js/human/generativeUtils.js"></script>
@@ -133,6 +144,7 @@
 <script src="js/common/backgroundMusic.js"></script>
 
 <!-- Arduino components -->
+<script src="js/mirror/mirrorResultDisplay.js"></script>
 <script src="js/common/controlPanel.js"></script>
 <script src="js/common/roundEffects.js"></script>
 <script src="js/common/evaluationDisplay.js"></script>
@@ -142,6 +154,7 @@
 <script src="js/intro/startScreen.js"></script>
 
 <!-- Main application controller: load once, after its dependencies -->
+<script src="js/common/arduinoHardwareAdapter.js"></script>
 <script src="js/common/arduinoSimulator.js"></script>
 
 </body>

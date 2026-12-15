@@ -10,6 +10,8 @@
 let reflectionBuffer;
 let vignetteLayer;
 let shatteredMirror;
+let faceFraming;
+let edgeFeatherLayer;
 
 let pendingHumanDistortion = null;
 
@@ -42,19 +44,29 @@ function setup() {
       height
   );
 
+  // Initialize automatic face framing.
+  faceFraming = new FaceFraming(width, height);
+
   reflectionBuffer.pixelDensity(1);
 
   // Create the decorative vignette.
   vignetteLayer = createVignetteLayer(
       width,
+      height
+  );
+
+  // Create the webcam edge feathering layer.
+  edgeFeatherLayer = createEdgeFeatherLayer(
+      width,
       height,
-      70
+      80
   );
 
   // Initialize the distortion effect.
   shatteredMirror = new ShatteredMirror(
-      width,
-      height
+    width,
+    height,
+    drawingContext
   );
 
   // Initialize the shared webcam and FaceMesh.
@@ -84,13 +96,17 @@ function draw() {
   // Skip rendering when the human mirror is hidden.
   const mode = window.mirrorController?.getMode();
 
-  if (mode && mode !== "human") return;
+  if (
+      mode &&
+      mode !== "human" &&
+      mode !== "dual"
+  ) return;
 
   if (document.body.classList.contains("evidence-mode")) {
     return;
   }
 
-  background(0);
+  background(8, 11, 16);
 
   const video = window.faceTracker.getVideo();
 
@@ -102,7 +118,8 @@ function draw() {
 
   // Render either the intact or shattered reflection.
   shatteredMirror.render(
-      reflectionBuffer.canvas
+      reflectionBuffer.canvas,
+      deltaTime
   );
 
   // Render the vignette above the reflection.
@@ -122,17 +139,43 @@ function draw() {
 
 function updateReflection(video) {
 
-  reflectionBuffer.background(0);
+  reflectionBuffer.background(8, 11, 16);
+
+  const keypoints = window.faceTracker.getKeypoints();
+
+  const transform = faceFraming.getTransform(keypoints);
 
   reflectionBuffer.push();
 
-  // Mirror the webcam horizontally.
-  reflectionBuffer.translate(width, 0);
+  // Move the origin to the center of the canvas.
+  reflectionBuffer.translate(
+      width / 2,
+      height / 2
+  );
 
-  reflectionBuffer.scale(-1, 1);
+  // Apply horizontal mirroring and uniform scaling.
+  reflectionBuffer.scale(
+      -transform.scale,
+      transform.scale
+  );
+
+  // Align the face center with the canvas center.
+  reflectionBuffer.translate(
+      -transform.centerX,
+      -transform.centerY
+  );
 
   reflectionBuffer.image(
       video,
+      0,
+      0,
+      width,
+      height
+  );
+
+  // Blend the webcam edges into the background.
+  reflectionBuffer.image(
+      edgeFeatherLayer,
       0,
       0,
       width,

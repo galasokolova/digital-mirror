@@ -153,6 +153,64 @@ class ControlPanel {
 
         this.trustInputContainer =
             this.panel.querySelector("#trust-input-container");
+
+        // Create an independent interface layer over the mirror.
+        this.overlay = document.createElement("div");
+
+        this.overlay.id = "mirror-overlay";
+
+        document.getElementById("mirror-container")
+            .appendChild(this.overlay);
+
+        // Move the statement to the shared statement area.
+        const statement = this.panel.querySelector(
+            "#spoken-statement"
+        );
+
+        document.getElementById("shared-statement-container")
+            .appendChild(statement);
+
+        // Move the interaction controls to the mirror.
+        this.overlay.append(
+            this.statementLabel,
+            this.trustInputContainer,
+            this.panel.querySelector(".navigation-buttons")
+        );
+
+        // Simplify the question.
+        this.statementLabel.textContent =
+            "How much do you believe this?";
+
+        // Remove the unused statement container.
+        this.panel.querySelector("#statement-container")
+            .remove();
+
+        // Create the human result display.
+        this.humanResult = new MirrorResultDisplay(
+            this.overlay,
+            "YOUR RESULT"
+        );
+
+        // Place the result above the navigation buttons.
+        this.overlay.insertBefore(
+            this.humanResult.element,
+            this.overlay.querySelector(".navigation-buttons")
+        );
+
+        // Create an independent machine interface layer.
+        this.machineOverlay = document.createElement("div");
+
+        this.machineOverlay.id = "machine-overlay";
+
+        document.getElementById("information-container")
+            .appendChild(this.machineOverlay);
+
+        // Create the machine result display.
+        this.machineResult = new MirrorResultDisplay(
+            this.machineOverlay,
+            "MACHINE RESULT",
+            "P(SUPPORTS)"
+        );
     }
 
     // ==========================================
@@ -207,6 +265,31 @@ class ControlPanel {
     setStatus(message) {
 
         this.status.textContent = message;
+    }
+    /**
+     * Displays both reflection results.
+     */
+    showResults(result) {
+
+        this.humanResult.show(
+            result.humanScore,
+            result.humanDistortion
+        );
+
+        this.machineResult.show(
+            result.machineScore,
+            result.machineDistortion
+        );
+    }
+
+    /**
+     * Hides both reflection results.
+     */
+    hideResults() {
+
+        this.humanResult.hide();
+
+        this.machineResult.hide();
     }
 
     // ==========================================
@@ -295,9 +378,31 @@ class ControlPanel {
         ].includes(phase);
 
         this.confirmButton.hidden =
-            !canConfirm;
+            !canConfirm || busy;
 
         this.confirmButton.disabled =
             busy || !canConfirm;
+
+        // Control the visibility of the mirror interface.
+        const showOverlay =
+            !busy &&
+            ["IDLE", "CHOOSING", "ANIMATING", "REVEALED"]
+                .includes(phase);
+
+        this.overlay.classList.toggle(
+            "is-visible",
+            showOverlay
+        );
+
+        // Display machine results only in dual mode.
+        const showMachineResult =
+            showOverlay &&
+            phase === "REVEALED" &&
+            window.mirrorController?.getMode() === "dual";
+
+        this.machineOverlay.classList.toggle(
+            "is-visible",
+            showMachineResult
+        );
     }
 }

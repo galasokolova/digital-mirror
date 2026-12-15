@@ -10,9 +10,22 @@ class MirrorController {
             "mirror-container"
         );
 
-        if (!this.container) {
+        this.informationContainer = document.getElementById(
+            "information-container"
+        );
+
+        this.machineContainer = document.getElementById(
+            "side-canvas-container"
+        );
+
+        if (
+            !this.container ||
+            !this.informationContainer ||
+            !this.machineContainer
+        ) {
+
             throw new Error(
-                "Mirror container was not found."
+                "Mirror containers were not found."
             );
         }
 
@@ -24,13 +37,14 @@ class MirrorController {
     }
 
     /**
-     * Changes the active reflection.
+     * Changes the active reflection layout.
      */
     setMode(mode) {
 
         const allowedModes = [
             "human",
             "machine",
+            "dual",
             "empty"
         ];
 
@@ -41,9 +55,28 @@ class MirrorController {
             );
         }
 
+        // Select the machine mirror destination.
+        const targetContainer =
+            mode === "dual"
+                ? this.informationContainer
+                : this.container;
+
+        // Move the existing machine canvas without recreating it.
+        if (
+            this.machineContainer.parentElement !==
+            targetContainer
+        ) {
+
+            targetContainer.appendChild(
+                this.machineContainer
+            );
+        }
+
         this.mode = mode;
 
         this.container.dataset.mode = mode;
+
+        this.informationContainer.dataset.mode = mode;
     }
 
     /**
@@ -63,6 +96,14 @@ class MirrorController {
     }
 
     /**
+     * Displays both reflections simultaneously.
+     */
+    showDual() {
+
+        this.setMode("dual");
+    }
+
+    /**
      * Hides both reflections.
      */
     hide() {
@@ -71,12 +112,15 @@ class MirrorController {
     }
 
     /**
-     * Displays the human reflection
-     * and activates its distortion.
+     * Activates human distortion while preserving
+     * the dual reflection layout.
      */
     showDistortion(value) {
 
-        this.showHuman();
+        if (this.mode !== "dual") {
+
+            this.showHuman();
+        }
 
         window.setHumanDistortion?.(value);
     }
