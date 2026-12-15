@@ -203,6 +203,13 @@
     z-index: 3;
 
     pointer-events: none;
+
+    /* Smoothly blend the shattered mirror into the background. */
+    mask-image: radial-gradient(
+            ellipse 50% 50% at center,
+            black 45%,
+            transparent 90%
+    );
 }
 
 #machine-shatter-canvas[hidden] {
