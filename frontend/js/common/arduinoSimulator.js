@@ -503,4 +503,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
     window.arduinoSimulator =
         new ArduinoSimulator(interactionFlow);
+
+    // Initialize the physical Arduino adapter.
+    window.arduinoHardwareAdapter =
+        new ArduinoHardwareAdapter(
+            window.arduinoSimulator
+        );
+
+    window.arduinoHardwareAdapter.start();
 });
